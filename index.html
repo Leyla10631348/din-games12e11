@@ -1,0 +1,3337 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="terracotta">
+  <title>درس یازدهم: عصر شکوفایی | بازی آموزشی تعاملی دین و زندگی دوازدهم انسانی</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Terracotta Palette */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+      --surface-card: #fcf8f2;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --primary-border: #c98a6b;
+      --tertiary-border: #b5d6c9;
+      --secondary-btn-border: #c4b29e;
+
+      /* Accents */
+      --primary: #b84a24;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --secondary-container: #f5ebd8;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --on-error: #ffffff;
+      --error-container: #fbe8e6;
+
+      /* Semantic */
+      --positive: #1d6356;
+      --positive-container: #e1efe9;
+      --warning: #8f6524;
+      --warning-container: #f8ecd5;
+
+      /* Focus */
+      --focus: #b84a24;
+
+      /* Data Series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Fonts */
+      --font-calligraphy: 'Noto Nastaliq Urdu', 'Amiri', serif;
+      --font-quran: 'Amiri', 'Vazirmatn', serif;
+      --font-headline: 'Vazirmatn', 'Amiri', sans-serif;
+      --font-body: 'Vazirmatn', sans-serif;
+      --font-label: 'Vazirmatn', sans-serif;
+
+      /* Type Scale (Tool/Dashboard) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.5rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.55vw, 1.625rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1.03125rem);
+      --label-size: 0.78rem;
+      --quran-size: clamp(1.35rem, 1.15rem + 0.65vw, 1.75rem);
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.875rem;
+      --rounded-arch: 28px 28px 8px 8px;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.08);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+      --focus-ring: 0 0 0 3px rgb(184 74 36 / 0.25);
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.75;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .page-grid * {
+      min-width: 0;
+    }
+
+    /* Calligraphic Bismillah Header */
+    .masthead {
+      background: var(--surface-card);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg) var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      text-align: center;
+      position: relative;
+    }
+
+    .bismillah-wrap {
+      margin-bottom: var(--space-sm);
+    }
+
+    .bismillah-text {
+      font-family: var(--font-calligraphy);
+      font-size: clamp(1.55rem, 1.2rem + 1.2vw, 2.25rem);
+      font-weight: 600;
+      color: var(--secondary);
+      line-height: 2.3;
+      margin: 0;
+    }
+
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-block: var(--space-sm);
+      color: var(--secondary);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    .masthead-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+      margin-bottom: var(--space-sm);
+    }
+
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--tertiary-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .badge-brass {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--secondary-container);
+      color: var(--secondary);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .badge-terracotta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--primary-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.35;
+      color: var(--on-surface);
+      margin: var(--space-sm) 0 var(--space-xs);
+    }
+
+    .hero-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .hero-subtitle {
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      margin: 0 auto var(--space-md);
+      font-size: var(--body-size);
+    }
+
+    /* Control Bar: Student Name + Difficulty */
+    .control-bar {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      align-items: end;
+      box-shadow: var(--soft-shadow);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      text-align: right;
+    }
+
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .input-row {
+      display: flex;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .text-input {
+      flex: 1;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-card);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: var(--focus-ring);
+    }
+
+    .difficulty-pills {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .diff-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-card);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .diff-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .diff-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .diff-sub {
+      font-size: 0.7rem;
+      opacity: 0.88;
+      font-weight: 500;
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border: 1px solid transparent;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      box-shadow: var(--soft-shadow-raised);
+    }
+
+    .btn-secondary {
+      background: var(--surface-card);
+      color: var(--on-surface);
+      border-color: var(--secondary-btn-border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .btn-emerald {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .btn-emerald:hover:not(:disabled) {
+      background: var(--on-tertiary-container);
+    }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+    }
+
+    /* Top Management Navigation Tabs */
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      padding: var(--space-sm);
+      border-radius: var(--rounded-lg);
+      border: var(--warm-hairline);
+    }
+
+    .nav-tab {
+      flex: 1 1 180px;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: none;
+      border-radius: var(--rounded);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+
+    .nav-tab:hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    .nav-tab.is-active {
+      background: var(--surface-card);
+      color: var(--primary);
+      box-shadow: var(--soft-shadow);
+    }
+
+    /* Riad Arch KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .arch-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .arch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+    }
+
+    .kpi-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.6rem, 1.25rem + 1vw, 2.25rem);
+      font-weight: 800;
+      color: var(--on-surface);
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .arch-card.is-featured .kpi-value {
+      color: var(--primary);
+    }
+
+    .kpi-caption {
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 600;
+      margin-top: var(--space-xs);
+    }
+
+    /* Section Panels */
+    .panel {
+      background: var(--surface-card);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--warm-hairline);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .section-desc {
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0;
+      font-size: var(--body-size);
+    }
+
+    /* Stages Grid */
+    .stages-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .stage-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      box-shadow: var(--soft-shadow);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+
+    .stage-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--soft-shadow-raised);
+      border-color: var(--primary-border);
+    }
+
+    .stage-card.is-completed {
+      background: var(--surface-card);
+      border-color: var(--tertiary-border);
+    }
+
+    .stage-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .stage-num {
+      font-size: var(--label-size);
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-container);
+      border: 1px solid var(--primary-border);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    .stage-title {
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      color: var(--on-surface);
+      margin: var(--space-sm) 0 var(--space-xs);
+    }
+
+    .stage-topics {
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      margin: 0;
+    }
+
+    .stage-types-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .mini-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px var(--space-sm);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      border-radius: var(--rounded-full);
+      border: var(--warm-hairline);
+    }
+
+    .stage-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--warm-hairline);
+    }
+
+    .stage-stats {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    /* Active Game Arena */
+    .arena-hud {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+
+    .hud-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-card);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .timer-pill.is-low {
+      background: var(--error-container);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-bottom: var(--space-lg);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .question-box {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .q-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .q-prompt {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.75;
+      margin: 0;
+    }
+
+    /* Quran / Hadith Card */
+    .sacred-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--primary-border);
+      border-right: 5px solid var(--tertiary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .sacred-source {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+    }
+
+    .sacred-arabic {
+      font-family: var(--font-quran);
+      font-size: var(--quran-size);
+      line-height: 2.1;
+      color: var(--on-surface);
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .sacred-translation {
+      background: var(--surface-card);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--warm-hairline);
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      margin: 0;
+    }
+
+    /* Clues (Puzzle Question) */
+    .clues-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .clue-item {
+      background: var(--secondary-container);
+      border: 1px solid var(--outline-variant);
+      border-right: 4px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+
+    /* Options Grid */
+    .options-grid {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .options-grid.two-col {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 54px;
+      text-align: right;
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--primary);
+    }
+
+    .option-btn.is-selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: var(--focus-ring);
+    }
+
+    .option-btn.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-tertiary-container);
+    }
+
+    .option-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .option-marker {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      border-radius: var(--rounded-full);
+      background: var(--surface-card);
+      border: 1px solid var(--outline-variant);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: var(--label-size);
+    }
+
+    /* Matching Board */
+    .matching-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .match-col-title {
+      font-size: var(--label-size);
+      font-weight: 800;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .match-item {
+      min-height: 52px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      text-align: right;
+      cursor: pointer;
+      font-size: var(--body-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .match-item:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .match-item.is-active {
+      background: var(--primary-container);
+      box-shadow: var(--focus-ring);
+    }
+
+    .match-item.is-paired {
+      background: var(--secondary-container);
+      border-color: var(--secondary);
+    }
+
+    .match-item.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+    }
+
+    .match-item.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+    }
+
+    .pair-badge {
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-card);
+      border: var(--warm-hairline);
+      font-size: 0.72rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* Descriptive Answer */
+    .essay-textarea {
+      width: 100%;
+      min-height: 130px;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      line-height: 1.75;
+      resize: vertical;
+    }
+
+    .essay-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: var(--focus-ring);
+    }
+
+    /* Smart Feedback Box */
+    .feedback-card {
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 1px solid var(--outline-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      animation: fadeUp var(--dur-short) var(--ease-out);
+    }
+
+    .feedback-card.is-positive {
+      background: var(--positive-container);
+      border-color: var(--tertiary-border);
+    }
+
+    .feedback-card.is-warning {
+      background: var(--warning-container);
+      border-color: var(--outline);
+    }
+
+    .feedback-card.is-error {
+      background: var(--error-container);
+      border-color: var(--primary-border);
+    }
+
+    .feedback-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+    }
+
+    .feedback-detail {
+      background: var(--surface-card);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: var(--warm-hairline);
+    }
+
+    .keyword-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+
+    /* Study Guide */
+    .study-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .study-card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .study-item {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .study-item h3 {
+      margin: 0 0 var(--space-sm);
+      color: var(--primary);
+      font-size: var(--subhead-size);
+    }
+
+    .study-item ul {
+      margin: 0;
+      padding-right: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Badges Grid */
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .badge-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+      opacity: 0.6;
+    }
+
+    .badge-card.is-earned {
+      opacity: 1;
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .badge-icon-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-card);
+      border: 2px solid var(--outline-variant);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--on-surface-variant);
+    }
+
+    .badge-card.is-earned .badge-icon-circle {
+      background: var(--tertiary);
+      border-color: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    /* Leaderboard & Report Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+    }
+
+    th {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 800;
+      padding: var(--space-md);
+      border-bottom: var(--warm-hairline);
+    }
+
+    td {
+      padding: var(--space-md);
+      border-bottom: var(--warm-hairline);
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Report Card */
+    .report-certificate {
+      background: var(--surface-card);
+      border: 2px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .bar-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: var(--label-size);
+    }
+
+    .bar-bg {
+      height: 12px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .bar-fg {
+      height: 100%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+    }
+
+    .inline-msg {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+      min-height: 1.2em;
+    }
+
+    .inline-msg.is-error {
+      color: var(--error);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: var(--space-xl);
+      background: var(--surface-container-low);
+      border: 1px dashed var(--outline);
+      border-radius: var(--rounded-lg);
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .site-footer {
+      text-align: center;
+      padding: var(--space-lg) var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      border-top: var(--warm-hairline);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .control-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .stages-grid,
+      .matching-grid,
+      .options-grid.two-col {
+        grid-template-columns: 1fr;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .masthead {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .report-certificate {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- 1. Masthead with Nastaliq Bismillah & Exact Identity -->
+    <header class="masthead">
+      <div class="bismillah-wrap">
+        <p class="bismillah-text">بسم الله الرحمن الرحیم</p>
+      </div>
+      <div class="ornament-rule" aria-hidden="true">◆</div>
+
+      <div class="masthead-meta-row">
+        <span class="badge-emerald">
+          <i data-lucide="book-open" aria-hidden="true"></i>
+          دین و زندگی (۳) • پایه دوازدهم انسانی
+        </span>
+        <span class="badge-brass">
+          <i data-lucide="user-check" aria-hidden="true"></i>
+          تهیه‌کننده: لیلا بیگی خردمند
+        </span>
+      </div>
+
+      <h1 class="hero-title">درس یازدهم: <em>عصر شکوفایی</em></h1>
+      <p class="hero-subtitle">
+        بازی و آزمون تعاملی چندمنظوره برای تسلط بر اوضاع جهان پیش از اسلام، دستاوردهای خانواده، علم، عدالت و برابری در تمدن اسلامی، و تدبر در آیات سوره کهف، ماعون و زمر
+      </p>
+    </header>
+
+    <!-- 2. Student Registration & Difficulty Control Bar -->
+    <section class="control-bar" aria-label="مشخصات دانش‌آموز و تنظیم سطح بازی">
+      <div class="field-group">
+        <label class="field-label" for="student-name-input">
+          <i data-lucide="graduation-cap" aria-hidden="true"></i>
+          نام و نام خانوادگی دانش‌آموز (جهت ثبت در کارنامه و جدول رتبه‌بندی)
+        </label>
+        <div class="input-row">
+          <input
+            type="text"
+            id="student-name-input"
+            class="text-input"
+            placeholder="مثلاً: سارا محمدی"
+            oninput="handleNameInput(this.value)"
+          >
+          <button type="button" class="btn btn-primary" onclick="saveStudentProfile()">
+            ثبت نام
+          </button>
+        </div>
+        <span id="name-feedback" class="inline-msg" aria-live="polite"></span>
+      </div>
+
+      <div class="field-group">
+        <span class="field-label">
+          <i data-lucide="sliders-horizontal" aria-hidden="true"></i>
+          انتخاب سطح دشواری بازی
+        </span>
+        <div class="difficulty-pills" role="group" aria-label="سطح‌بندی">
+          <button type="button" class="diff-btn" id="diff-easy" onclick="setDifficulty('easy')">
+            <span>آسان</span>
+            <span class="diff-sub">۹۰ ثانیه • ضریب ۱</span>
+          </button>
+          <button type="button" class="diff-btn is-active" id="diff-medium" onclick="setDifficulty('medium')">
+            <span>متوسط</span>
+            <span class="diff-sub">۶۰ ثانیه • ضریب ۱.۵</span>
+          </button>
+          <button type="button" class="diff-btn" id="diff-hard" onclick="setDifficulty('hard')">
+            <span>پیشرفته</span>
+            <span class="diff-sub">۴۵ ثانیه • ضریب ۲</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Top Management Navigation -->
+    <nav class="nav-bar" aria-label="منوی مدیریت بازی">
+      <button type="button" class="nav-tab is-active" id="tab-dashboard" onclick="switchView('dashboard')">
+        <i data-lucide="layout-dashboard" aria-hidden="true"></i>
+        داشبورد و مراحل
+      </button>
+      <button type="button" class="nav-tab" id="tab-study" onclick="switchView('study')">
+        <i data-lucide="library" aria-hidden="true"></i>
+        راهنمای آموزشی درس
+      </button>
+      <button type="button" class="nav-tab" id="tab-badges" onclick="switchView('badges')">
+        <i data-lucide="award" aria-hidden="true"></i>
+        نشان‌ها و رتبه‌بندی
+      </button>
+      <button type="button" class="nav-tab" id="tab-report" onclick="switchView('report')">
+        <i data-lucide="file-check-2" aria-hidden="true"></i>
+        کارنامه و گزارش نهایی
+      </button>
+    </nav>
+
+    <!-- 4. Live KPI Summary Row -->
+    <section class="kpi-grid" aria-label="شاخص‌های عملکرد دانش‌آموز">
+      <article class="arch-card is-featured">
+        <div class="kpi-label">امتیاز کل</div>
+        <div class="kpi-value" id="kpi-score">۰</div>
+        <div class="kpi-caption" id="kpi-rank-title">رهپوی دانش</div>
+      </article>
+      <article class="arch-card">
+        <div class="kpi-label">مراحل تکمیل‌شده</div>
+        <div class="kpi-value" id="kpi-stages">۰ از ۴</div>
+        <div class="kpi-caption">از ۲۰ پرسش تخصصی</div>
+      </article>
+      <article class="arch-card">
+        <div class="kpi-label">دقت پاسخ‌گویی</div>
+        <div class="kpi-value" id="kpi-accuracy">۰٪</div>
+        <div class="kpi-caption" id="kpi-answered-count">۰ پرسش پاسخ‌داده‌شده</div>
+      </article>
+      <article class="arch-card">
+        <div class="kpi-label">نشان‌های افتخار</div>
+        <div class="kpi-value" id="kpi-badges">۰ از ۶</div>
+        <div class="kpi-caption">دستاوردهای علمی</div>
+      </article>
+    </section>
+
+    <!-- VIEW 1: DASHBOARD & STAGES -->
+    <main id="view-dashboard" class="panel">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">داشبورد مراحل بازی عصر شکوفایی</h2>
+          <p class="section-desc">هر مرحله شامل پرسش‌های متنوع (چهارگزینه‌ای، درست/نادرست، جورکردنی، معمایی، تحلیل آیه و حدیث، و تشریحی — بدون سؤال جای‌خالی) است.</p>
+        </div>
+        <div class="hud-group">
+          <button type="button" class="btn btn-emerald" onclick="startFullChallenge()">
+            <i data-lucide="sparkles" aria-hidden="true"></i>
+            آزمون جامع کل درس (۲۰ پرسش)
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-progress" onclick="resetCurrentStudent(this)">
+            شروع مجدد وضعیت
+          </button>
+        </div>
+      </div>
+
+      <div id="stages-container" class="stages-grid"></div>
+    </main>
+
+    <!-- VIEW 2: ACTIVE GAMEPLAY ARENA -->
+    <section id="view-arena" class="panel hidden" aria-label="محیط آزمون و بازی">
+      <div class="arena-hud">
+        <div class="hud-group">
+          <span class="badge-terracotta" id="arena-stage-badge">مرحله ۱</span>
+          <span class="badge-emerald" id="arena-diff-badge">سطح: متوسط</span>
+          <strong id="arena-q-counter">پرسش ۱ از ۵</strong>
+        </div>
+
+        <div class="hud-group">
+          <div class="timer-pill" id="arena-timer-pill" aria-live="polite">
+            <i data-lucide="timer" aria-hidden="true"></i>
+            <span id="arena-timer-text">۶۰ ثانیه</span>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-pause-timer" onclick="toggleTimerPause()">
+            توقف زمان
+          </button>
+          <span class="badge-brass" id="arena-live-score">امتیاز مرحله: ۰</span>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="exitArenaToDashboard()">
+            بازگشت به داشبورد
+          </button>
+        </div>
+      </div>
+
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="arena-progress-bar" style="width: 0%;"></div>
+      </div>
+
+      <div id="arena-question-body" class="question-box"></div>
+    </section>
+
+    <!-- VIEW 3: STUDY GUIDE -->
+    <section id="view-study" class="panel hidden" aria-label="راهنمای آموزشی درس یازدهم">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">راهنمای آموزشی کامل درس یازدهم: عصر شکوفایی</h2>
+          <p class="section-desc">مرور دقیق نکات کتاب درسی، خطبه‌های نهج‌البلاغه، شاهنامه، مناظره قادسیه، آیات سوره کهف و احادیث پیش از شرکت در مراحل بازی</p>
+        </div>
+      </div>
+
+      <div class="study-tabs" role="tablist">
+        <button type="button" class="btn btn-primary btn-sm" id="st-tab-1" onclick="selectStudyTab(1)">۱. جهان پیش از اسلام</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="st-tab-2" onclick="selectStudyTab(2)">۲. خانواده و علم</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="st-tab-3" onclick="selectStudyTab(3)">۳. عدالت و قادسیه</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="st-tab-4" onclick="selectStudyTab(4)">۴. سوره کهف و خدمات متقابل</button>
+      </div>
+
+      <div id="study-content"></div>
+    </section>
+
+    <!-- VIEW 4: BADGES & LEADERBOARD -->
+    <section id="view-badges" class="panel hidden" aria-label="نشان‌ها و جدول رتبه‌بندی">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">نشان‌های افتخار علمی</h2>
+          <p class="section-desc">با تکمیل دقیق مراحل، تحلیل آیات و چالش در سطح پیشرفته نشان‌های ویژه دریافت کنید.</p>
+        </div>
+      </div>
+
+      <div id="badges-grid" class="badges-grid"></div>
+
+      <div class="ornament-rule" aria-hidden="true">◆</div>
+
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">جدول رتبه‌بندی دانش‌آموزان</h2>
+          <p class="section-desc">ثبت امتیاز دانش‌آموزانی که حداقل یک مرحله از بازی را در این مرورگر به پایان رسانده‌اند.</p>
+        </div>
+        <div class="hud-group">
+          <button type="button" class="btn btn-emerald btn-sm" onclick="recordCurrentToLeaderboard()">
+            ثبت نتیجه فعلی در جدول
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="clearLeaderboard(this)">
+            پاک کردن جدول
+          </button>
+        </div>
+      </div>
+      <span id="leaderboard-msg" class="inline-msg" aria-live="polite"></span>
+      <div id="leaderboard-wrap"></div>
+    </section>
+
+    <!-- VIEW 5: FINAL REPORT CARD -->
+    <section id="view-report" class="panel hidden" aria-label="کارنامه و گزارش پیشرفت نهایی">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">کارنامه و گزارش پیشرفت نهایی</h2>
+          <p class="section-desc">ارزیابی جامع عملکرد دانش‌آموز در درس یازدهم: عصر شکوفایی</p>
+        </div>
+        <div class="hud-group">
+          <button type="button" class="btn btn-primary" onclick="downloadReportFile()">
+            <i data-lucide="download" aria-hidden="true"></i>
+            دریافت فایل کارنامه (متنی)
+          </button>
+        </div>
+      </div>
+
+      <div id="report-container"></div>
+    </section>
+
+    <footer class="site-footer">
+      درس یازدهم: عصر شکوفایی • کتاب دین و زندگی (۳) پایه دوازدهم ادبیات و علوم انسانی • تهیه‌کننده: لیلا بیگی خردمند
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* ================================================================
+       DATA: Stages, 20 Diverse Questions (NO fill-in-the-blank), Badges, Study Guide
+       ================================================================ */
+    const DIFFICULTIES = {
+      easy: { id: `easy`, label: `آسان`, time: 90, multiplier: 1.0 },
+      medium: { id: `medium`, label: `متوسط`, time: 60, multiplier: 1.5 },
+      hard: { id: `hard`, label: `پیشرفته`, time: 45, multiplier: 2.0 }
+    };
+
+    const STAGES = [
+      {
+        id: 1,
+        title: `جهان پیش از طلوع`,
+        subtitle: `اوضاع اجتماعی و فرهنگی پیش از اسلام`,
+        topics: `خطبه‌های نهج‌البلاغه، جاهلیت عرب، نظام طبقاتی ایران ساسانی (داستان کفشگر و انوشیروان) و امپراتوری روم`,
+        questionTypes: [`چهارگزینه‌ای`, `درست/نادرست`, `جورکردنی`, `معمایی`, `تشریحی`]
+      },
+      {
+        id: 2,
+        title: `ستون‌های تمدن: خانواده و علم`,
+        subtitle: `تحکیم بنیان خانواده و رشد دانش و بهداشت`,
+        topics: `نقش حضرت خدیجه، حضرت فاطمه و حضرت زینب (س)، حدیث طلب علم، ۵۰۰ شاخه علمی و مقایسه با اروپا`,
+        questionTypes: [`حدیث تحلیلی`, `چهارگزینه‌ای`, `درست/نادرست`, `جورکردنی`, `تشریحی`]
+      },
+      {
+        id: 3,
+        title: `پرچم‌داران عدالت و مساوات`,
+        subtitle: `نفی تبعیض طبقاتی و مناظره تاریخی قادسیه`,
+        topics: `آیه سوره ماعون، حدیث برترین جهاد، و مناظره زَهره بن عبدالله (بن حویه) با رستم فرخ‌زاد`,
+        questionTypes: [`آیه تحلیلی`, `حدیث تحلیلی`, `معمایی`, `جورکردنی`, `تشریحی`]
+      },
+      {
+        id: 4,
+        title: `تدبر در آیات نور و خدمات متقابل`,
+        subtitle: `سوره کهف (داستان ذوالقرنین)، خردورزی و تمدن جهانی`,
+        topics: `آیات ۸۹ تا ۹۴ سوره کهف، آیه خردورزی سوره زمر، جهش علمی صدر اسلام و اعتراف مونتگمری وات`,
+        questionTypes: [`آیه سوره کهف`, `آیه خردورزی`, `درست/نادرست`, `معمایی`, `تشریحی`]
+      }
+    ];
+
+    const BADGES = [
+      {
+        id: `historian`,
+        title: `دیده‌بان تاریخ`,
+        desc: `تکمیل مرحله اول (جهان پیش از طلوع) با دقت حداقل ۶۰ درصد`,
+        icon: `compass`
+      },
+      {
+        id: `seeker`,
+        title: `جوینده علم و معرفت`,
+        desc: `تکمیل مرحله دوم (خانواده و علم) با دقت حداقل ۶۰ درصد`,
+        icon: `book-marked`
+      },
+      {
+        id: `equality`,
+        title: `پرچم‌دار مساوات`,
+        desc: `تکمیل مرحله سوم (عدالت و مناظره قادسیه) با دقت حداقل ۶۰ درصد`,
+        icon: `scale`
+      },
+      {
+        id: `quran_master`,
+        title: `متدبّر در آیات نور`,
+        desc: `پاسخ درست به همه پرسش‌های مبتنی بر آیات و احادیث در مرحله ۳ یا ۴`,
+        icon: `sparkles`
+      },
+      {
+        id: `challenger`,
+        title: `تیزهوش پیشرفته`,
+        desc: `تکمیل یکی از مراحل در سطح «پیشرفته» با دقت ۸۰ درصد یا بالاتر`,
+        icon: `flame`
+      },
+      {
+        id: `architect`,
+        title: `معمار عصر شکوفایی`,
+        desc: `تکمیل موفقیت‌آمیز هر چهار مرحله درس یازدهم`,
+        icon: `crown`
+      }
+    ];
+
+    const QUESTIONS = [
+      /* ================= STAGE 1 ================= */
+      {
+        id: `q1`,
+        stageId: 1,
+        type: `mc`,
+        typeLabel: `چهارگزینه‌ای`,
+        isSacred: false,
+        prompt: `امام علی (ع) در خطبه‌های نهج‌البلاغه هنگام توصیف جامعه بشری پیش از بعثت پیامبر اکرم (ص)، وضعیت مردم در برابر شیطان را چگونه ترسیم می‌فرمایند؟`,
+        options: [
+          `مردم از شیطان اطاعت می‌کردند، عَلَم‌های او را به حرکت درمی‌آوردند و شیطان آنان را زیر سم‌هایش لگدمال می‌کرد.`,
+          `مردم تنها در شبه جزیره عربستان با بت‌پرستی درگیر بودند و در ایران و روم یکتاپرستی خالص جریان داشت.`,
+          `مردم به اجبار و با پنهان‌کاری با شیطان همراه بودند اما پرچم او را برافراشته نمی‌کردند.`,
+          `اقوام پیش از اسلام درباره صفات خداوند اتفاق نظر داشتند و تنها در آداب تجاری دچار خطا بودند.`
+        ],
+        correctIndex: 0,
+        explanation: `در خطبه ۲ نهج‌البلاغه آمده است که مردم از شیطان اطاعت می‌کردند و در راه او گام برمی‌داشتند و پرچم شیطان توسط همین مردم در فتنه‌ها برافراشته شده بود؛ و در خطبه ۱ می‌فرمایند برخی خدا را شبیه مخلوقات می‌دانستند و برخی غیر او را می‌پرستیدند.`,
+        keyTip: `نکته کنکوری: خطبه ۲ نهج‌البلاغه بر اطاعت فعالانه مردم از شیطان و برافراشته شدن پرچم او توسط خود انسان‌ها تأکید دارد.`
+      },
+      {
+        id: `q2`,
+        stageId: 1,
+        type: `tf`,
+        typeLabel: `درست / نادرست`,
+        isSacred: false,
+        prompt: `در پادشاهی ساسانی حدود یک درصد از کل جمعیت کشور همه‌چیز را در اختیار داشتند و بقیه مردم چون بردگان از حقوق اولیه و اساسی خویش محروم بودند؛ به طوری که انوشیروان حتی در ازای دریافت ثروت یک کفشگر نیز اجازه نداد فرزند او به طبقه ممتاز دبیران وارد شود.`,
+        correctBool: true,
+        explanation: `این گزاره کاملاً درست است. بر اساس گزارش کتاب «تاریخ اجتماعی ایران» و داستان شاهنامه فردوسی، انوشیروان ورود یک فرد عادی به طبقه دبیران را خلاف ادب و عدل تلقی می‌کرد و به فرستاده‌اش دستور داد از موزه‌دوزان درم نخواهد.`,
+        keyTip: `نکته کلیدی: خاندان سلطنتی در دوره ساسانی معتقد بودند مردم عادی تربیت لازم برای معاشرت با آنان را ندارند.`
+      },
+      {
+        id: `q3`,
+        stageId: 1,
+        type: `match`,
+        typeLabel: `جورکردنی (تطبیقی)`,
+        isSacred: false,
+        prompt: `هر یک از جوامع یا نهادهای پیش از اسلام را به ویژگی دقیق آن در متن درس متصل کنید:`,
+        pairs: [
+          { id: `p1`, right: `شبه جزیره عربستان`, left: `ننگ شمردن تولد دختر و قرار گرفتن بت‌ها درون کعبه` },
+          { id: `p2`, right: `خسرو پرویز (پادشاه ساسانی)`, left: `خود را آدمی فناناپذیر از میان خدایان و خدایی جلیل می‌شمرد` },
+          { id: `p3`, right: `امپراتوری روم`, left: `استبداد سیاسی، تحریف مسیحیت و تبعیض‌های نژادی` },
+          { id: `p4`, right: `طبقه دبیران ساسانی`, left: `انحصار مشاغل اداری و محاسبه اموال در فرزندان خود` }
+        ],
+        explanation: `پیش از ظهور اسلام، هم در عربستان و هم در دو ابرقدرت ایران ساسانی و روم شرقی، انحطاط اخلاقی، خرافات، تبعیض طبقاتی و استبداد حاکم بود.`,
+        keyTip: `نکته مهم: خسرو پرویز به عنوان پادشاه وقت ایران هنگام طلوع اسلام، خود را در ردیف خدایان معرفی می‌کرد.`
+      },
+      {
+        id: `q4`,
+        stageId: 1,
+        type: `puzzle`,
+        typeLabel: `معمایی (تحلیل متون تاریخی)`,
+        isSacred: false,
+        prompt: `با بررسی سرنخ‌های زیر، شخصیت معمایی و پیام داستان او در درس یازدهم را تشخیص دهید:`,
+        clues: [
+          `سرنخ ۱: او پیشه‌وری توانگر در زمان جنگ ایران و روم بود که با فرستادگان دولتی برای کمک مالی به خزانه به گفت‌وگو نشست.`,
+          `سرنخ ۲: تنها شرط او برای بخشیدن ثروتش این بود که پسرش بتواند آموزش‌های شغل «دبیری» را بیاموزد.`,
+          `سرنخ ۳: حکیم ابوالقاسم فردوسی در شاهنامه، رنج و اندوه او را پس از رد شدن درخواستش توسط پادشاه به تصویر کشیده است.`
+        ],
+        hint: `این داستان در بخش «بیشتر بدانیم» درس یازدهم درباره نظام طبقاتی چهارگانه ساسانیان نقل شده است.`,
+        options: [
+          `کفشگر (موزه‌دوز) عصر انوشیروان — نماد بسته بودن درهای رشد و آموزش به روی مردم عادی در نظام طبقاتی`,
+          `رستم فرخ‌زاد — نماد تردید سپاه ساسانی در نبرد قادسیه`,
+          `یحیی بن عفیف — راوی شگفت‌زده از نماز پیامبر، علی و خدیجه در مکه`,
+          `یزدگرد سوم — آخرین پادشاه ساسانی در مواجهه با مسلمانان`
+        ],
+        correctIndex: 0,
+        explanation: `در شاهنامه فردوسی، کفشگر حاضر شد دارایی خود را برای تأمین هزینه جنگ به دولت ببخشد تا پسرش دبیر شود، اما انوشیروان پاسخ داد: «هم اکنون شتر بازگردان به راه / درم خواه وَز موزه دوزان مخواه» و دل کفشگر پر درد و غم گشت.`,
+        keyTip: `این حکایت اوج شکاف طبقاتی پیش از اسلام را در مقایسه با همگانی بودن علم در تمدن اسلامی نشان می‌دهد.`
+      },
+      {
+        id: `q5`,
+        stageId: 1,
+        type: `essay`,
+        typeLabel: `تشریحی تحلیلی`,
+        isSacred: false,
+        prompt: `با توجه به خطبه‌های نهج‌البلاغه و گزارش وضعیت ایران ساسانی و روم، سه مورد از مهم‌ترین آسیب‌های اجتماعی و فرهنگی جهان پیش از اسلام را بنویسید و توضیح دهید چرا پیامبر اسلام (ص) برای ساخت تمدنی نو ناچار به تغییر نگرش بنیادین مردم بود؟`,
+        keywords: [`بت`, `طبقاتی`, `تبعیض`, `استبداد`, `خویشاوند`, `دختر`, `فساد`, `نگرش`, `جاهلیت`, `بردگی`],
+        modelAnswer: `۱. در عربستان جاهلی: بت‌پرستی، غارت اموال، ربا و قمار، ننگ دانستن تولد دختر و بریدن از خویشاوندان رواج داشت. ۲. در ایران ساسانی: نظام طبقاتی سخت‌گیرانه، تمرکز امکانات در دست یک درصد جمعیت و ادعای الوهیت پادشاهان حاکم بود. ۳. در امپراتوری روم: استبداد، تحریف مسیحیت، تبعیض نژادی و جنگ‌های طولانی وجود داشت. بنابراین ساخت تمدن اسلامی بدون دگرگونی عمیق در باورهای توحیدی، ارزش انسانی و روابط اجتماعی مردم ممکن نبود.`
+      },
+
+      /* ================= STAGE 2 ================= */
+      {
+        id: `q6`,
+        stageId: 2,
+        type: `sacred`,
+        typeLabel: `حدیث تحلیلی`,
+        isSacred: true,
+        sacredSource: `پیامبر اکرم (ص) — معیار رشد علمی در تمدن اسلامی`,
+        arabicText: `طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ وَ مُسْلِمَةٍ`,
+        translation: `طلب علم و دانش بر هر مرد و زن مسلمانی واجب است.`,
+        prompt: `این فرمان پیامبر اکرم (ص) در مقایسه با فرهنگ آموزشی جوامع پیش از اسلام چه تحول بنیادینی در تمدن اسلامی ایجاد کرد؟`,
+        options: [
+          `آموختن دانش را از انحصار طبقات اشرافی و مردان خارج کرد و برای همه زنان و مردان یک وظیفه الهی قرار داد.`,
+          `دانش‌آموزی را تنها به قشر روحانیون و حاکمان محدود ساخت تا امنیت فکری حفظ شود.`,
+          `آموزش زنان را منوط به اجازه طبقه دبیران و پس از گذراندن دوره جوانی کرد.`,
+          `فقط خواندن و نوشتن اولیه را واجب دانست و نیاز به توسعه شاخه‌های علمی را نفی کرد.`
+        ],
+        correctIndex: 0,
+        explanation: `یکی از ویژگی‌های برجسته فرهنگ علمی دوره اسلامی، عدم اختصاص علم به طبقه یا قشر خاص و آزاد بودن تحصیل برای زنان و مردان بود؛ این رویکرد سد جاهلیت و نظام طبقاتی را شکست.`,
+        keyTip: `یادآوری: هنگام بعثت تنها ۱۷ نفر در میان آن مردم خواندن و نوشتن می‌دانستند، اما این دعوت جامعه را مشتاق علم ساخت.`
+      },
+      {
+        id: `q7`,
+        stageId: 2,
+        type: `mc`,
+        typeLabel: `چهارگزینه‌ای`,
+        isSacred: false,
+        prompt: `کدام مقایسه درباره حقوق زن و جایگاه خانواده در تمدن اسلامی در برابر اروپا کاملاً مطابق با محتوای درس است؟`,
+        options: [
+          `زنان مسلمان از ۱۴۰۰ سال پیش حق مالکیت و استقلال مالی داشتند، در حالی که اروپا در نیمه دوم قرن ۱۹ این حق را به زنان داد.`,
+          `قرآن کریم دیدگاه تورات مبنی بر آفرینش حوا از دنده چپ آدم را به عنوان ریشه تفاوت حقوقی زنان پذیرفت.`,
+          `زنان در تمدن اسلامی دسترنج خود را به اجبار صرف هزینه خانه می‌کردند و حق وقف نداشتند.`,
+          `حاکمان بنی‌امیه و بنی‌عباس با تأسی از رفتار پیامبر، حقوق زنان را بیش از صدر اسلام گسترش دادند.`
+        ],
+        correctIndex: 0,
+        explanation: `در تمدن اسلامی زنان حق مالکیت، کار و استقلال مالی داشتند و بدون وظیفه تأمین مخارج خانه، ثروت خود را در امور خیریه وقف می‌کردند؛ حال آنکه اروپا تا نیمه دوم قرن ۱۹ به زنان حق مالکیت نداد و بر اساس تحریف‌های تورات، زن موجود درجه دوم تلقی می‌شد. (البته حاکمان بنی‌امیه و بنی‌عباس با تشکیل حرمسرا از الگوی پیامبر فاصله گرفتند.)`,
+        keyTip: `تفاوت مهم: بسیاری از موقوفات قدیمی ایران مربوط به زنان خیّر است.`
+      },
+      {
+        id: `q8`,
+        stageId: 2,
+        type: `tf`,
+        typeLabel: `درست / نادرست`,
+        isSacred: false,
+        prompt: `به گزارش ویل دورانت در کتاب «تاریخ تمدن»، در اروپای قرون گذشته به دلیل نکوهش بدن در برخی تعالیم رایج، اصول بهداشتی اهمیت نداشت و رواج حمام‌های عمومی در اروپا یکی از ثمرات جنگ‌های صلیبی و تقلید از گرمابه‌های مسلمانان بود.`,
+        correctBool: true,
+        explanation: `این گزاره کاملاً درست است. دستورات بهداشتی اسلام همچون وضو، غسل، طهارت و نجاست و کتاب‌هایی مانند «طب الصادق» و «طب الرضا» وضعیت سلامت دنیای اسلام را درخشان ساخته بود.`,
+        keyTip: `نکته تاریخی: در کنار پیشرفت بهداشت، مسلمانان علوم بشری را نیز از چند شاخه محدود به ۵۰۰ شاخه رساندند و در کنار مساجد مدرسه بنا کردند.`
+      },
+      {
+        id: `q9`,
+        stageId: 2,
+        type: `match`,
+        typeLabel: `جورکردنی (تطبیقی)`,
+        isSacred: false,
+        prompt: `هر شخصیت بزرگ تاریخ اسلام را به نقش یا سخن ماندگار او در کتاب درسی متصل کنید:`,
+        pairs: [
+          { id: `f1`, right: `حضرت خدیجه (س)`, left: `فدا کردن ثروت فراوان و شخصیت اجتماعی خود در پشتیبانی از پیامبر` },
+          { id: `f2`, right: `حضرت فاطمه (س)`, left: `پاسخگویی به ۱۰ سؤال مادر بیمار یک زن و بیان ارزش بی‌نهایت تعلیم` },
+          { id: `f3`, right: `حضرت زینب (س)`, left: `حضور آگاهانه در کنار برادر و پیام‌رسان نهضت عاشورا` },
+          { id: `f4`, right: `امام علی (ع)`, left: `والاتر دانستن منزلت عالم از کسی که روزها روزه و شب‌ها به عبادت مشغول است` }
+        ],
+        explanation: `در خاندان پیامبر اکرم (ص)، زنان با حفظ عفاف و حیا پا به پای مردان تاریخ‌ساز بودند و پیشوایان دینی بالاترین ارزش را برای علم‌آموزی و آموزش قائل بودند.`,
+        keyTip: `حدیث امام رضا (ع) از پیامبر (ص): علم‌آموزی عبادت، مذاکره علمی تسبیح پروردگار و عمل هماهنگ با علم جهاد در راه خداست.`
+      },
+      {
+        id: `q10`,
+        stageId: 2,
+        type: `essay`,
+        typeLabel: `تشریحی تحلیلی`,
+        isSacred: false,
+        prompt: `چرا برخی از اعراب جاهلی پیامبر اکرم (ص) را «ابتر» صدا می‌زدند و پیامبر چگونه با رفتار روزمره خود با حضرت فاطمه (س) ارزش و منزلت زن را در فرهنگ اسلامی احیا کردند؟`,
+        keywords: [`پسر`, `پنجره`, `سلام`, `سفر`, `بوسیدن`, `دست`, `پاره تن`, `خشنودی`, `دختر`],
+        modelAnswer: `اعراب جاهلی به دلیل اینکه پیامبر پسر نداشتند و سه دختر بزرگ‌تر نیز پیش از رحلت ایشان از دنیا رفته بودند، آن حضرت را «ابتر» (بی‌دنباله) می‌خواندند تا تحقیرشان کنند. پیامبر با رفتار خود با حضرت فاطمه (س) این فرهنگ را درهم شکستند: هر صبح دریچه پنجره روبه‌روی خانه فاطمه را می‌گشودند و سلام می‌کردند، پیش از سفر با او خداحافظی و پس از بازگشت نخست به دیدار او می‌رفتند، همواره دست دخترشان را می‌بوسیدند و می‌فرمودند خداوند از خشنودی فاطمه خشنود می‌شود.`
+      },
+
+      /* ================= STAGE 3 ================= */
+      {
+        id: `q11`,
+        stageId: 3,
+        type: `sacred`,
+        typeLabel: `آیه تحلیلی (سوره ماعون)`,
+        isSacred: true,
+        sacredSource: `قرآن کریم — سوره ماعون، آیات ۱ تا ۳`,
+        arabicText: `أَرَأَيْتَ الَّذِي يُكَذِّبُ بِالدِّينِ ۝ فَذَلِكَ الَّذِي يَدُعُّ الْيَتِيمَ ۝ وَلَا يَحُضُّ عَلَى طَعَامِ الْمِسْكِينِ`,
+        translation: `آیا کسی را که روز جزا (دین) را دروغ می‌پندارد دیدی؟ پس او همان کسی است که یتیم را با خشونت از خود می‌راند و دیگران را به اطعام بینوایان تشویق نمی‌کند.`,
+        prompt: `قرآن کریم در این آیات شریفه، معیار تشخیص انسان مؤمن و دین‌دار از تکذیب‌کننده دین را در چه بُعدی ترسیم کرده است؟`,
+        options: [
+          `عدالت اقتصادی و اجتماعی، حمایت عاطفی و مالی از ایتام و تشویق جامعه به رفع فقر مساکین`,
+          `برتری‌جویی نظامی و توسعه مرزهای جغرافیایی در برابر ملت‌های دیگر`,
+          `انحصار ثروت در دست طبقات خاص برای حفظ ثبات اقتصادی`,
+          `انجام عبادات فردی بدون مشارکت در حل مشکلات معیشتی نیازمندان`
+        ],
+        correctIndex: 0,
+        explanation: `یکی از ابعاد اصلی عدالت در تمدن اسلامی، عدالت اقتصادی است که قرآن تفاوت بنیادین انسان دین‌دار و بی‌دین را در برخورد با یتیم و بینوایان معرفی می‌کند.`,
+        keyTip: `یادآوری: در مقابل، یکی از اوصاف نمازگزاران در قرآن (سوره معارج) قرار دادن حق معین در اموال خود برای محرومان و فقیران است.`
+      },
+      {
+        id: `q12`,
+        stageId: 3,
+        type: `sacred`,
+        typeLabel: `حدیث تحلیلی (عدالت سیاسی)`,
+        isSacred: true,
+        sacredSource: `پیامبر اکرم (ص) — نهضت عدالت‌خواهی`,
+        arabicText: `أَفْضَلُ الْجِهَادِ كَلِمَةُ حَقٍّ عِنْدَ سُلْطَانٍ جَائِرٍ`,
+        translation: `برترین جهاد، سخن حقی است که انسان در مقابل سلطانی ستمگر بر زبان آورد.`,
+        prompt: `بر اساس این حدیث شریف، چرا بیان سخن حق در برابر حاکم ستمگر از بالاترین مراتب جهاد شمرده شده است؟`,
+        options: [
+          `زیرا ایستادگی شجاعانه در برابر قدرت ستمگر، ریشه بی‌عدالتی را در جامعه می‌خشکاند و از حقوق عموم مردم دفاع می‌کند.`,
+          `زیرا در نظام اسلامی تنها گفتار انتقادی جایگزین تلاش عملی برای برپایی عدالت است.`,
+          `زیرا حاکمان ستمگر همواره با شنیدن یک نصیحت ساده از قدرت کناره‌گیری می‌کنند.`,
+          `زیرا این جهاد تنها به فرماندهان سپاه در میدان‌های نبرد اختصاص دارد.`
+        ],
+        correctIndex: 0,
+        explanation: `پیامبر اکرم (ص) مردم را به عدالت در همه ابعاد دعوت می‌کردند و امر به معروف و مطالبه حق در برابر صاحبان قدرت ظالم را والاترین نوع مجاهدت می‌دانستند.`,
+        keyTip: `این حدیث پیوند ناگسستنی معنویت، شجاعت اجتماعی و عدالت‌خواهی در تمدن اسلامی را نشان می‌دهد.`
+      },
+      {
+        id: `q13`,
+        stageId: 3,
+        type: `puzzle`,
+        typeLabel: `معمایی (رویداد قادسیه)`,
+        isSacred: false,
+        prompt: `با کنار هم گذاشتن سرنخ‌های تاریخی زیر، طرف‌های گفت‌وگو و پیام محوری این مناظره را شناسایی کنید:`,
+        clues: [
+          `سرنخ ۱: فرماندهی با تجربه پیش از آغاز نبرد از بالای تپه به لشکر کم‌تجهیزات مقابل نگریست و دچار اضطرابی عجیب شد.`,
+          `سرنخ ۲: نماینده مسلمانان سه اصل را بیان کرد: توحید و رسالت، آزاد ساختن بندگان از بندگی انسان‌ها، و برابری همه فرزندان آدم.`,
+          `سرنخ ۳: فرمانده میزبان پذیرفت که این اصول خوب‌اند، اما به سنتی از زمان اردشیر اشاره کرد که به کشاورز و پیشه‌ور اجازه ارتقای جایگاه نمی‌داد.`
+        ],
+        hint: `این مناظره در کتاب «الکامل» ابن‌اثیر و «داستان راستان» شهید مطهری نقل شده است.`,
+        options: [
+          `گفت‌وگوی زَهره بن عبدالله (بن حویه) با رستم فرخ‌زاد در قادسیه — ایستادگی اسلام بر برابری طبقات در برابر نظام طبقاتی ساسانی`,
+          `گفت‌وگوی امام موسی کاظم (ع) با خدمتکار خانه بِشر حافی — درباره معنای حقیقی بندگی`,
+          `گفت‌وگوی جعفر بن ابی‌طالب با نجاشی — درباره دعوت پیامبر به عدل و امانت‌داری`,
+          `گفت‌وگوی یحیی بن عفیف با عباس عموی پیامبر — درباره نخستین نمازگزاران مکه`
+        ],
+        correctIndex: 0,
+        explanation: `در قادسیه، رستم فرخ‌زاد (فرمانده سپاه یزدگرد) پیکی به سوی زَهره (فرمانده طلایه‌داران سپاه مسلمانان) فرستاد. زَهره پیشنهاد بازگشت مسلمانان در صورت پذیرش اسلام یا صلح را با تأکید بر اینکه همه مردم از یک پدر و مادرند و باید امر خدا درباره برابری همه طبقات رعایت شود، مطرح کرد.`,
+        keyTip: `جمله کلیدی زَهره: «إِخْرَاجُ الْعِبَادِ مِنْ عِبَادَةِ الْعِبَادِ إِلَى عِبَادَةِ اللّٰهِ».`
+      },
+      {
+        id: `q14`,
+        stageId: 3,
+        type: `match`,
+        typeLabel: `جورکردنی (تطبیقی)`,
+        isSacred: false,
+        prompt: `بخش‌های مختلف مناظره زَهره و رستم فرخ‌زاد را به معنای دقیق آن‌ها متصل کنید:`,
+        pairs: [
+          { id: `m1`, right: `پایه دین از نظر زَهره`, left: `گواهی به یگانگی خدا و رسالت حضرت محمد (ص)` },
+          { id: `m2`, right: `إِخْرَاجُ الْعِبَادِ مِنْ عِبَادَةِ الْعِبَادِ...`, left: `آزاد ساختن بندگان خدا از بندگی انسان‌ها به سوی بندگی خداوند` },
+          { id: `m3`, right: `مبنای برابری انسان‌ها در اسلام`, left: `همه مردم از یک پدر و یک مادر زاده شده و برادر و خواهر یکدیگرند` },
+          { id: `m4`, right: `مانع پذیرش در نظر رستم فرخ‌زاد`, left: `نگرانی از اینکه کشاورز و پیشه‌ور با اعیان و اشراف به ستیز برخیزند` }
+        ],
+        explanation: `رستم فرخ‌زاد هر سه پیام توحید، آزادی از بندگی انسان‌ها و برادری را نیکو خواند، اما سنت طبقاتی رایج از زمان اردشیر را مغایر با برابری دانست.`,
+        keyTip: `عبارت زهره: ما عقیده داریم که باید امر خداوند را در مورد همه طبقات رعایت کنیم.`
+      },
+      {
+        id: `q15`,
+        stageId: 3,
+        type: `essay`,
+        typeLabel: `تشریحی تحلیلی`,
+        isSacred: false,
+        prompt: `جمله معروف زَهره بن عبدالله در گفت‌وگو با رستم فرخ‌زاد یعنی «آزاد ساختن بندگان خدا از بندگی انسان‌ها به سوی بندگی خداوند» چگونه بیانگر یکی از مهم‌ترین معیارهای تمدن اسلامی است و چه تأثیری بر اقوام محروم آن عصر می‌گذاشت؟`,
+        keywords: [`آزادی`, `بندگی`, `برابری`, `طبقات`, `اشراف`, `کرامت`, `ظلم`, `توحید`, `عدالت`],
+        modelAnswer: `این جمله نشان می‌دهد توحید اسلامی تنها یک باور فردی نیست، بلکه نظام اجتماعی ظالمانه را دگرگون می‌کند. وقتی انسان‌ها تنها بنده خدا باشند، هیچ حاکم، اشراف‌زاده یا طبقه ممتازی حق استثمار کشاورزان، پیشه‌وران و بردگان را ندارد. این پیام برای اقوام محرومی که زیر بار نظام طبقاتی له شده بودند، نوید کرامت انسانی، آزادی و برابری در فرصت رشد بود.`
+      },
+
+      /* ================= STAGE 4 ================= */
+      {
+        id: `q16`,
+        stageId: 4,
+        type: `sacred`,
+        typeLabel: `تدبر در سوره کهف`,
+        isSacred: true,
+        sacredSource: `قرآن کریم — سوره کهف، آیات ۹۳ و ۹۴ (قرائت درس یازدهم)`,
+        arabicText: `حَتَّىٰ إِذَا بَلَغَ بَيْنَ السَّدَّيْنِ وَجَدَ مِن دُونِهِمَا قَوْمًا لَّا يَكَادُونَ يَفْقَهُونَ قَوْلًا ۝ قَالُوا يَا ذَا الْقَرْنَيْنِ إِنَّ يَأْجُوجَ وَمَأْجُوجَ مُفْسِدُونَ فِي الْأَرْضِ فَهَلْ نَجْعَلُ لَكَ خَرْجًا عَلَىٰ أَن تَجْعَلَ بَيْنَنَا وَبَيْنَهُمْ سَدًّا`,
+        translation: `تا وقتی به میان دو کوه رسید، در نزدیک آن دو [کوه]، طایفه‌ای را یافت که نمی‌توانستند هیچ زبانی را بفهمند [کنایه از سادگی و ضعیف بودن آن قوم]. گفتند: «ای ذوالقرنین، یأجوج و مأجوج سخت در زمین فساد می‌کنند، آیا [ممکن است] مالی در اختیار تو قرار دهیم تا میان ما و آنان سدّی قرار دهی؟»`,
+        prompt: `با توجه به آیات ۸۹ تا ۹۴ سوره کهف (بهره‌گیری ذوالقرنین از «اسباب» یعنی «أَتْبَعَ سَبَبًا» و کمک به قومی ضعیف در برابر فساد)، کدام درس تمدن‌ساز از این ماجرا به دست می‌آید؟`,
+        options: [
+          `رهبر الهی با بهره‌گیری از ابزارهای علمی و مهندسی («اسباب»)، از اقوام ناتوان در برابر فساد و تجاوز دفاع می‌کند و زیرساخت امنیتی می‌سازد.`,
+          `برای دوری از دنیاگرایی باید ساخت سازه‌های مهندسی و سدسازی را رها کرد و تنها به موعظه بسنده نمود.`,
+          `حمایت از ملت‌های ضعیف تنها در صورتی جایز است که زبان و نژاد مشترکی با حاکم داشته باشند.`,
+          `بهره‌گیری از امکانات مادی در تمدن‌سازی با هدف‌های معنوی و الهی در تضاد است.`
+        ],
+        correctIndex: 0,
+        explanation: `تکرار عبارت «ثُمَّ أَتْبَعَ سَبَبًا» در سوره کهف نشان می‌دهد ذوالقرنین برای تحقق اهداف الهی از اسباب، علم، مدیریت و مهندسی (سدسازی) در خدمت امنیت مظلومان و مقابله با مفسدان استفاده کرد.`,
+        keyTip: `نکته قرآنی: طایفه‌ای که «لایکادون یفقهون قولاً» بودند، کنایه از سادگی و ضعف آن‌ها در برابر تهاجم مفسدان است.`
+      },
+      {
+        id: `q17`,
+        stageId: 4,
+        type: `sacred`,
+        typeLabel: `آیه خردورزی (سوره زمر)`,
+        isSacred: true,
+        sacredSource: `قرآن کریم — سوره زمر، آیه ۹`,
+        arabicText: `قُلْ هَلْ يَسْتَوِي الَّذِينَ يَعْلَمُونَ وَالَّذِينَ لَا يَعْلَمُونَ إِنَّمَا يَتَذَكَّرُ أُولُو الْأَلْبَابِ`,
+        translation: `بگو آیا کسانی که می‌دانند با کسانی که نمی‌دانند یکسان‌اند؟ تنها خردمندان (صاحبان عقل ناب) پند می‌پذیرند!`,
+        prompt: `تأثیر این نگرش قرآنی به علم و خردورزی در تبدیل جامعه ابتدایی مکه به «عصر شکوفایی» تمدن اسلامی چگونه آشکار شد؟`,
+        options: [
+          `شکستن سد خرافات، گسترش علوم به ۵۰۰ شاخه تخصصی و تأسیس مدرسه در کنار مساجد شهرها`,
+          `بی‌نیاز دانستن اندیشمندان از عبادت و پیروی از احکام اخلاقی و شرعی`,
+          `انتقال کامل مدارس طبقه دبیران ساسانی بدون تغییر در هدف و محتوای آن‌ها`,
+          `اختصاص پژوهش‌های علمی به مباحث شعری و ادبیات جاهلی`
+        ],
+        correctIndex: 0,
+        explanation: `دعوت مکرر قرآن به تفکر و تعقل (سوره زمر ۹ و آغاز بعثت با سوره علق) جامعه جاهلی آمیخته به خرافات را به تمدنی پیشرو تبدیل کرد که علوم را به ۵۰۰ شاخه تخصصی گسترش داد.`,
+        keyTip: `نکته تطبیقی: در جامعه جاهلی برای آمدن باران آتش می‌افروختند یا شتر سالم را داغ می‌زدند تا شتر بیمار شفا یابد!`
+      },
+      {
+        id: `q18`,
+        stageId: 4,
+        type: `tf`,
+        typeLabel: `درست / نادرست`,
+        isSacred: false,
+        prompt: `به گفته «مونتگمری وات»، اسلام‌شناس انگلیسی، علم و فلسفه در اروپا بدون کمک گرفتن از فرهنگ اسلام توسعه نمی‌یافت؛ اما برخی اروپاییان به دلیل واکنش منفی علیه اسلام، تأثیر مسلمانان بر تمدن جدید را کم‌اهمیت جلوه می‌دهند.`,
+        correctBool: true,
+        explanation: `این گزاره کاملاً درست است. اندیشمندان اروپایی با ترجمه سریع کتاب‌های دانشمندان مسلمان، به پژوهش، تجربه، قانون و خردورزی روی آوردند و وات وظیفه اروپاییان را اعتراف به مدیون بودن عمیق به جهان اسلام می‌داند.`,
+        keyTip: `نکته کلیدی: تمدن اسلامی آثار و برکات خود را از طریق ترجمه آثار علمی و فلسفی به تمدن جدید غرب رساند.`
+      },
+      {
+        id: `q19`,
+        stageId: 4,
+        type: `puzzle`,
+        typeLabel: `معمایی (مسیر یک قرن شکوفایی)`,
+        isSacred: false,
+        prompt: `با توجه به سرنخ‌های زیر از آغاز تا اوج تمدن اسلامی، عامل اصلی این جهش تاریخی را مشخص کنید:`,
+        clues: [
+          `سرنخ ۱: در صبح آغازین بعثت، یحیی بن عفیف از عباس پرسید چه کسانی چنین نماز می‌گزارند و در کل آن سرزمین فقط سه نفر (پیامبر، علی و خدیجه) بر این آیین بودند.`,
+          `سرنخ ۲: کمتر از نیم قرن بعد نام پیامبر اکرم (ص) سرزمین‌های اطراف را درنوردید و یک قرن بعد از فراز مناره‌های آسیا، آفریقا و اروپا به گوش رسید.`,
+          `سرنخ ۳: این تمدن با وجود آسیب‌های حاکمان بعدی، دستاوردهای بزرگی در علم، بهداشت، حقوق زنان و هنر برای بشریت رقم زد.`
+        ],
+        hint: `در آغاز درس ۱۰ و ۱۱، به تغییر نگرش و معیارهای ۸گانه تمدن اسلامی اشاره شده است.`,
+        options: [
+          `ایجاد تحول بنیادین در نگرش انسان‌ها بر پایه توحید، آخرت‌نگری، عدالت، تکریم خانواده و علم‌آموزی همگانی`,
+          `تکیه بر برتری نژادی اعراب و بستن مرزهای فرهنگی به روی سایر ملت‌ها`,
+          `ادامه ساختار طبقاتی ساسانی و محروم کردن کشاورزان از سوادآموزی`,
+          `جدا کردن کامل دین از نظام اجتماعی و قوانین حکومتی`
+        ],
+        correctIndex: 0,
+        explanation: `گذار از عصر جاهلیت به عصر شکوفایی تمدن اسلامی حاصل تغییر عمیق نگرش انسان‌ها و پیاده‌سازی تدریجی معیارهایی همچون توحید، ولایت الهی، عدالت، خانواده سالم، خردورزی و برادری بود.`,
+        keyTip: `از ۳ نفر در مکه تا قله تمدن جهانی در کمتر از یک قرن!`
+      },
+      {
+        id: `q20`,
+        stageId: 4,
+        type: `essay`,
+        typeLabel: `تشریحی جامع`,
+        isSacred: false,
+        prompt: `با جمع‌بندی آنچه در درس «عصر شکوفایی» آموختید (از نقاط قوت عصر تمدن اسلامی و خدمات متقابل به اروپا تا انحرافات برخی حاکمان بنی‌امیه و بنی‌عباس)، ما در عصر حاضر برای احیای دوباره تمدن اسلامی چه راهکارهایی باید در پیش بگیریم؟`,
+        keywords: [`علم`, `فناوری`, `خانواده`, `عدالت`, `بصیرت`, `ولایت`, `خردورزی`, `استقلال`, `تجمل`, `آسیب`],
+        modelAnswer: `ما باید از نقاط قوت تمدن اسلامی الهام بگیریم و از آسیب‌هایی که سبب افول آن شد (مانند خروج حاکمان بنی‌امیه و بنی‌عباس از ولایت الهی، تجمل‌گرایی و بی‌توجهی به عدالت و حقوق زن) عبرت بگیریم. برای احیای تمدن اسلامی در امروز، نیازمند تقویت بصیرت و آگاهی فردی، تحکیم بنیان خانواده، اصلاح آسیب‌های اجتماعی و مبارزه با بی‌عدالتی و اشرافی‌گری، پیشگام شدن در علم و فناوری درون‌زا و استحکام نظام اسلامی هستیم.`
+      }
+    ];
+
+    const STUDY_SECTIONS = {
+      1: [
+        {
+          title: `جامعه جاهلی عربستان در نهج‌البلاغه`,
+          points: [
+            `خطبه ۸۹ و ۱: ملت‌ها در خواب عمیق، فتنه و فساد، مذاهب پراکنده، تشبیه خدا به مخلوقات و پرستش غیر خدا.`,
+            `خطبه ۲: اطاعت مردم از شیطان و برافراشتن پرچم او در فتنه‌ها.`,
+            `خطبه ۲۶: بدترین کیش و آیین، خون‌ریزی، بریدن از خویشاوندان، فراگیر شدن بت‌ها و گناه.`,
+            `آداب جاهلی: ننگ شمردن تولد دختر، کعبه مرکز بت‌ها، غارت، ربا، قمار و خرافاتی مانند داغ زدن شتر سالم برای شفای شتر بیمار.`
+          ]
+        },
+        {
+          title: `ایران ساسانی و امپراتوری روم`,
+          points: [
+            `در ایران ساسانی حدود یک درصد جمعیت همه‌چیز را در اختیار داشتند و بقیه مردم از حقوق اولیه محروم بودند.`,
+            `خسرو پرویز (پادشاه ایران هنگام طلوع اسلام) خود را آدمی فناناپذیر از میان خدایان و خدایی جلیل می‌شمرد.`,
+            `حکایت کفشگر و انوشیروان در شاهنامه فردوسی: کفشگر خواست با بخشش ثروتش در جنگ ایران و روم، پسرش شغل «دبیری» بیاموزد، اما انوشیروان آن را خلاف عدل و ادب دانست و نپذیرفت.`,
+            `امپراتوری روم با استبداد، دستاویز قرار دادن مسیحیت تحریف‌شده، تبعیض نژادی و جنگ‌های طولانی به افول کشیده شده بود.`
+          ]
+        }
+      ],
+      2: [
+        {
+          title: `تحکیم بنیان خانواده و منزلت زن`,
+          points: [
+            `حضرت خدیجه (س) ثروت فراوان و شخصیت اجتماعی خود را فدای حمایت از پیامبر کرد؛ حضرت فاطمه (س) در عین تمسخر اعراب («ابتر» خواندن پیامبر) چشمه سار ارزش‌ها شد و حضرت زینب (س) پیام‌رسان عاشورا گردید.`,
+            `رفتار پیامبر با حضرت فاطمه (س): سلام صبحگاهی از پنجره روبه‌رو، خداحافظی و نخستین دیدار در سفر، بوسیدن دست دخترش و فرمودن: «خداوند از خشنودی فاطمه خشنود می‌شود».`,
+            `برتری حقوق زن در تمدن اسلامی نسبت به اروپا: آزادی تحصیل، حق مالکیت و استقلال مالی از ۱۴۰۰ سال پیش (اروپا در نیمه دوم قرن ۱۹ این حق را داد)، و موقوفات فراوان زنان خیّر.`,
+            `نفی نگاه درجه دوم بودن زن در تورات (خلقت حوا از دنده چپ آدم).`
+          ]
+        },
+        {
+          title: `رشد شگفت‌انگیز علم، فرهنگ و بهداشت`,
+          points: [
+            `پیامبر (ص): «طلب علم بر هر مرد و زن مسلمانی واجب است» و در هر گام شاگردِ بی‌ریا، ثواب یک سال عبادت عابد نوشته می‌شود.`,
+            `کلاس علمی حضرت فاطمه (س): پاسخ صبورانه به ۱۰ سؤال مادر بیمار یک زن و تشبیه پاداش آن به بیش از مرواریدهای میان زمین و آسمان.`,
+            `گسترش علوم بشری از چند شاخه محدود به ۵۰۰ شاخه تخصصی (جرجی زیدان) و ساخت مدرسه در کنار هر مسجد (احمد امین).`,
+            `امام علی (ع): منزلت عالم والاتر از عابد روزه‌دار و شب‌زنده‌دار است. بهداشت اسلامی (وضو، غسل، طب الصادق و طب الرضا) در برابر نبود حمام در اروپا به گواهی ویل دورانت.`
+          ]
+        }
+      ],
+      3: [
+        {
+          title: `عدالت اقتصادی و سیاسی در قرآن و حدیث`,
+          points: [
+            `سوره ماعون (آیات ۱ تا ۳): تکذیب‌کننده دین کسی است که یتیم را با خشونت می‌راند و دیگران را به اطعام مسکین تشویق نمی‌کند.`,
+            `سوره معارج (آیات ۲۴ و ۲۵): نمازگزاران واقعی در اموال خود برای محرومان و فقیران حق معینی قرار می‌دهند.`,
+            `حدیث پیامبر اکرم (ص): «برترین جهاد، سخن حقی است که انسان در مقابل سلطانی ستمگر بر زبان آورد.»`
+          ]
+        },
+        {
+          title: `مناظره تاریخی زَهره و رستم فرخ‌زاد در قادسیه`,
+          points: [
+            `رستم فرخ‌زاد با وجود برتری تجهیزات، با دیدن سپاه مسلمانان مضطرب شد و زَهره بن عبدالله (فرمانده مسلمانان) را به گفت‌وگو فراخواند.`,
+            `اصول سه‌گانه زَهره: ۱) گواهی به یگانگی خدا و رسالت محمد (ص)، ۲) «إِخْرَاجُ الْعِبَادِ مِنْ عِبَادَةِ الْعِبَادِ إِلَى عِبَادَةِ اللّٰهِ» (آزادی از بندگی انسان‌ها به بندگی خدا)، ۳) همه مردم از یک پدر و مادرند و برابرند.`,
+            `پاسخ رستم: سنتی از زمان اردشیر اجازه نمی‌دهد کشاورز و پیشه‌ور به طبقه اشراف وارد شوند.`,
+            `پاسخ زَهره: ما عقیده داریم باید امر خداوند درباره برابری همه طبقات رعایت شود.`
+          ]
+        }
+      ],
+      4: [
+        {
+          title: `تدبر در سوره کهف (داستان ذوالقرنین) و سوره زمر`,
+          points: [
+            `آیات ۸۹ تا ۹۴ سوره کهف: ذوالقرنین با بهره‌گیری از «اسباب» («ثُمَّ أَتْبَعَ سَبَبًا») به یاری قومی ساده و ضعیف («لَا يَكَادُونَ يَفْقَهُونَ قَوْلًا») رفت که از فساد یأجوج و مأجوج در رنج بودند و برای دفاع از آنان سد ساخت.`,
+            `پیام تمدنی: ترکیب ایمان، علم و مهندسی در خدمت امنیت مظلومان و مبارزه با فساد بدون طمع‌ورزی مالی.`,
+            `سوره زمر (آیه ۹): «هَلْ يَسْتَوِي الَّذِينَ يَعْلَمُونَ وَالَّذِينَ لَا يَعْلَمُونَ» — برتری دانایان و نقش خردمندان («اُولُو الْاَلْبابِ»).`
+          ]
+        },
+        {
+          title: `خدمات متقابل و اعتراف مونتگمری وات`,
+          points: [
+            `با وجود آسیب‌های حکومت بنی‌امیه و بنی‌عباس (تشکیل حرمسرا و خروج از ولایت الهی)، تمدن اسلامی در یک قرن از ۳ نفر در مکه (به روایت یحیی بن عفیف) به قله جهان رسید.`,
+            `اروپاییان کتاب‌های دانشمندان مسلمان را ترجمه کردند و پژوهش، تجربه، قانون و خردورزی را از جهان اسلام آموختند.`,
+            `اعتراف مونتگمری وات (اسلام‌شناس انگلیسی): علم و فلسفه در اروپا بدون کمک گرفتن از فرهنگ اسلام توسعه نمی‌یافت و اروپا عمیقاً مدیون جهان اسلام است.`
+          ]
+        }
+      ]
+    };
+
+    /* ================================================================
+       PERSISTED APPLICATION STATE
+       ================================================================ */
+    let appState = {
+      studentName: ``,
+      difficulty: `medium`,
+      completedStages: {},   // { [stageId]: { score, correct, total, timeSec, difficulty, questionResults } }
+      questionHistory: {},   // { [questionId]: { correct, points, userAnswerSummary } }
+      earnedBadges: [],      // array of badge IDs
+      leaderboard: [],       // array of { name, score, accuracy, difficultyLabel, badgesCount, totalTimeSec, dateStr }
+      lastView: `dashboard`
+    };
+
+    /* Runtime session state (not persisted mid-question) */
+    let session = {
+      active: false,
+      mode: `stage`, // 'stage' or 'full'
+      stageId: 1,
+      queue: [],
+      currentIndex: 0,
+      stageScore: 0,
+      stageCorrect: 0,
+      stageTimeSec: 0,
+      timerRemaining: 60,
+      timerMax: 60,
+      timerPaused: false,
+      timerHandle: null,
+      answeredCurrent: false,
+      selectedOption: null,
+      matchingActiveRight: null,
+      matchingPairs: {},     // { rightId: leftText }
+      matchingShuffledLeft: [],
+      hintVisible: false,
+      questionResults: []
+    };
+
+    const PERSIAN_DIGITS = [`۰`, `۱`, `۲`, `۳`, `۴`, `۵`, `۶`, `۷`, `۸`, `۹`];
+    function toFa(val) {
+      return String(val).replace(/\d/g, function(d) {
+        return PERSIAN_DIGITS[Number(d)];
+      });
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          /* ignore transient persistence error */
+        }
+      }
+    }
+
+    /* ================================================================
+       INITIALIZATION
+       ================================================================ */
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              studentName: typeof saved.studentName === `string` ? saved.studentName : ``,
+              difficulty: DIFFICULTIES[saved.difficulty] ? saved.difficulty : `medium`,
+              completedStages: saved.completedStages && typeof saved.completedStages === `object` ? saved.completedStages : {},
+              questionHistory: saved.questionHistory && typeof saved.questionHistory === `object` ? saved.questionHistory : {},
+              earnedBadges: Array.isArray(saved.earnedBadges) ? saved.earnedBadges : [],
+              leaderboard: Array.isArray(saved.leaderboard) ? saved.leaderboard : [],
+              lastView: typeof saved.lastView === `string` ? saved.lastView : `dashboard`
+            };
+          }
+        } catch (e) {
+          /* use default state */
+        }
+      }
+
+      const nameInput = document.getElementById(`student-name-input`);
+      if (nameInput && appState.studentName) {
+        nameInput.value = appState.studentName;
+      }
+
+      updateDifficultyUI();
+      renderDashboard();
+      renderStudyGuide(1);
+      renderBadgesAndLeaderboard();
+      renderReportCard();
+      switchView(appState.lastView === `arena` ? `dashboard` : appState.lastView, true);
+      refreshIcons();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    /* ================================================================
+       PROFILE & DIFFICULTY HANDLERS
+       ================================================================ */
+    function handleNameInput(val) {
+      appState.studentName = val.trim();
+      const msgEl = document.getElementById(`name-feedback`);
+      if (msgEl) {
+        msgEl.textContent = ``;
+        msgEl.classList.remove(`is-error`);
+      }
+    }
+
+    async function saveStudentProfile() {
+      const input = document.getElementById(`student-name-input`);
+      const msgEl = document.getElementById(`name-feedback`);
+      if (!input || !msgEl) return;
+      const val = input.value.trim();
+      if (val.length < 2) {
+        msgEl.textContent = `لطفاً نام و نام خانوادگی خود را (حداقل ۲ حرف) وارد کنید تا در کارنامه ثبت شود.`;
+        msgEl.classList.add(`is-error`);
+        input.focus();
+        return;
+      }
+      appState.studentName = val;
+      msgEl.classList.remove(`is-error`);
+      msgEl.textContent = `نام «${val}» با موفقیت برای کارنامه و جدول رتبه‌بندی ثبت شد.`;
+      await persistState();
+      renderReportCard();
+    }
+
+    async function setDifficulty(diffId) {
+      if (!DIFFICULTIES[diffId]) return;
+      appState.difficulty = diffId;
+      updateDifficultyUI();
+      await persistState();
+    }
+
+    function updateDifficultyUI() {
+      [`easy`, `medium`, `hard`].forEach(function(id) {
+        const el = document.getElementById(`diff-${id}`);
+        if (el) {
+          if (appState.difficulty === id) el.classList.add(`is-active`);
+          else el.classList.remove(`is-active`);
+        }
+      });
+    }
+
+    /* ================================================================
+       NAVIGATION & VIEW SWITCHING
+       ================================================================ */
+    function switchView(viewName, skipPersist) {
+      if (session.active && viewName !== `arena`) {
+        stopTimer();
+        session.active = false;
+      }
+
+      const views = [`dashboard`, `arena`, `study`, `badges`, `report`];
+      views.forEach(function(v) {
+        const panel = document.getElementById(`view-${v}`);
+        if (panel) {
+          if (v === viewName) panel.classList.remove(`hidden`);
+          else panel.classList.add(`hidden`);
+        }
+        const tab = document.getElementById(`tab-${v}`);
+        if (tab) {
+          if (v === viewName) tab.classList.add(`is-active`);
+          else tab.classList.remove(`is-active`);
+        }
+      });
+
+      if (viewName === `dashboard`) renderDashboard();
+      if (viewName === `badges`) renderBadgesAndLeaderboard();
+      if (viewName === `report`) renderReportCard();
+
+      if (!skipPersist && viewName !== `arena`) {
+        appState.lastView = viewName;
+        persistState();
+      }
+      refreshIcons();
+    }
+
+    /* ================================================================
+       KPI & DASHBOARD RENDERING
+       ================================================================ */
+    function computeOverallStats() {
+      const historyKeys = Object.keys(appState.questionHistory);
+      const answeredCount = historyKeys.length;
+      let totalScore = 0;
+      let correctCount = 0;
+      let totalTime = 0;
+
+      Object.keys(appState.completedStages).forEach(function(sid) {
+        const st = appState.completedStages[sid];
+        if (st && typeof st.timeSec === `number`) {
+          totalTime += st.timeSec;
+        }
+      });
+
+      historyKeys.forEach(function(qid) {
+        const h = appState.questionHistory[qid];
+        if (h) {
+          totalScore += Number(h.points || 0);
+          if (h.correct) correctCount += 1;
+        }
+      });
+
+      const accuracy = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+      const completedStageCount = STAGES.filter(function(s) {
+        return Boolean(appState.completedStages[s.id]);
+      }).length;
+
+      let rankTitle = `رهپوی دانش`;
+      if (totalScore >= 2400) rankTitle = `معمار تمدن اسلامی`;
+      else if (totalScore >= 1400) rankTitle = `اندیشمند عصر شکوفایی`;
+      else if (totalScore >= 600) rankTitle = `پژوهشگر پرتلاش`;
+
+      return {
+        totalScore: Math.round(totalScore),
+        answeredCount: answeredCount,
+        correctCount: correctCount,
+        accuracy: accuracy,
+        completedStageCount: completedStageCount,
+        badgesCount: appState.earnedBadges.length,
+        totalTime: totalTime,
+        rankTitle: rankTitle
+      };
+    }
+
+    function renderDashboard() {
+      const stats = computeOverallStats();
+      const elScore = document.getElementById(`kpi-score`);
+      const elRank = document.getElementById(`kpi-rank-title`);
+      const elStages = document.getElementById(`kpi-stages`);
+      const elAcc = document.getElementById(`kpi-accuracy`);
+      const elAns = document.getElementById(`kpi-answered-count`);
+      const elBadges = document.getElementById(`kpi-badges`);
+
+      if (elScore) elScore.textContent = toFa(stats.totalScore);
+      if (elRank) elRank.textContent = stats.rankTitle;
+      if (elStages) elStages.textContent = `${toFa(stats.completedStageCount)} از ۴`;
+      if (elAcc) elAcc.textContent = `${toFa(stats.accuracy)}٪`;
+      if (elAns) elAns.textContent = `${toFa(stats.answeredCount)} پرسش پاسخ‌داده‌شده`;
+      if (elBadges) elBadges.textContent = `${toFa(stats.badgesCount)} از ${toFa(BADGES.length)}`;
+
+      const container = document.getElementById(`stages-container`);
+      if (!container) return;
+
+      container.innerHTML = STAGES.map(function(stage) {
+        const done = appState.completedStages[stage.id];
+        const statusBadge = done
+          ? `<span class="badge-emerald">تکمیل شده • دقت ${toFa(Math.round((done.correct / done.total) * 100))}٪</span>`
+          : `<span class="badge-brass">آماده شروع • ۵ پرسش</span>`;
+
+        const typePills = stage.questionTypes.map(function(t) {
+          return `<span class="mini-tag">${t}</span>`;
+        }).join(``);
+
+        const statsLine = done
+          ? `امتیاز مرحله: ${toFa(done.score)} • زمان: ${toFa(done.timeSec)} ثانیه`
+          : `موضوع: ${stage.subtitle}`;
+
+        const btnLabel = done ? `تکرار مرحله` : `شروع مرحله`;
+
+        return `
+          <article class="stage-card ${done ? `is-completed` : ``}">
+            <div>
+              <div class="stage-top">
+                <span class="stage-num">مرحله ${toFa(stage.id)}</span>
+                ${statusBadge}
+              </div>
+              <h3 class="stage-title">${stage.title}</h3>
+              <p class="stage-topics">${stage.topics}</p>
+            </div>
+            <div class="stage-types-row">${typePills}</div>
+            <div class="stage-footer">
+              <span class="stage-stats">${statsLine}</span>
+              <button type="button" class="btn btn-primary btn-sm" onclick="startStage(${stage.id})">
+                ${btnLabel}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    async function resetCurrentStudent(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `تأیید پاک‌سازی پیشرفت؟`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `شروع مجدد وضعیت`;
+      appState.completedStages = {};
+      appState.questionHistory = {};
+      appState.earnedBadges = [];
+      await persistState();
+      renderDashboard();
+      renderBadgesAndLeaderboard();
+      renderReportCard();
+    }
+
+    /* ================================================================
+       GAMEPLAY ENGINE
+       ================================================================ */
+    function startStage(stageId) {
+      const stageQuestions = QUESTIONS.filter(function(q) {
+        return q.stageId === stageId;
+      });
+      if (stageQuestions.length === 0) return;
+
+      session = {
+        active: true,
+        mode: `stage`,
+        stageId: stageId,
+        queue: stageQuestions,
+        currentIndex: 0,
+        stageScore: 0,
+        stageCorrect: 0,
+        stageTimeSec: 0,
+        timerRemaining: 60,
+        timerMax: 60,
+        timerPaused: false,
+        timerHandle: null,
+        answeredCurrent: false,
+        selectedOption: null,
+        matchingActiveRight: null,
+        matchingPairs: {},
+        matchingShuffledLeft: [],
+        hintVisible: false,
+        questionResults: []
+      };
+
+      switchView(`arena`, true);
+      loadCurrentQuestion();
+    }
+
+    function startFullChallenge() {
+      session = {
+        active: true,
+        mode: `full`,
+        stageId: 0,
+        queue: QUESTIONS.slice(),
+        currentIndex: 0,
+        stageScore: 0,
+        stageCorrect: 0,
+        stageTimeSec: 0,
+        timerRemaining: 60,
+        timerMax: 60,
+        timerPaused: false,
+        timerHandle: null,
+        answeredCurrent: false,
+        selectedOption: null,
+        matchingActiveRight: null,
+        matchingPairs: {},
+        matchingShuffledLeft: [],
+        hintVisible: false,
+        questionResults: []
+      };
+
+      switchView(`arena`, true);
+      loadCurrentQuestion();
+    }
+
+    function exitArenaToDashboard() {
+      stopTimer();
+      session.active = false;
+      switchView(`dashboard`);
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = temp;
+      }
+      return copy;
+    }
+
+    function loadCurrentQuestion() {
+      stopTimer();
+      const q = session.queue[session.currentIndex];
+      if (!q) {
+        finishArenaSession();
+        return;
+      }
+
+      const diff = DIFFICULTIES[appState.difficulty] || DIFFICULTIES.medium;
+      const baseTime = q.type === `essay` ? diff.time * 2 : diff.time;
+
+      session.answeredCurrent = false;
+      session.selectedOption = null;
+      session.matchingActiveRight = null;
+      session.matchingPairs = {};
+      session.hintVisible = false;
+      session.timerMax = baseTime;
+      session.timerRemaining = baseTime;
+      session.timerPaused = false;
+
+      if (q.type === `match` && Array.isArray(q.pairs)) {
+        session.matchingShuffledLeft = shuffleArray(q.pairs.map(function(p) {
+          return { id: p.id, text: p.left };
+        }));
+      } else {
+        session.matchingShuffledLeft = [];
+      }
+
+      updateArenaHud(q);
+      renderQuestionBody(q);
+      startTimer();
+      refreshIcons();
+    }
+
+    function updateArenaHud(q) {
+      const diff = DIFFICULTIES[appState.difficulty] || DIFFICULTIES.medium;
+      const badgeEl = document.getElementById(`arena-stage-badge`);
+      const diffEl = document.getElementById(`arena-diff-badge`);
+      const counterEl = document.getElementById(`arena-q-counter`);
+      const scoreEl = document.getElementById(`arena-live-score`);
+      const barEl = document.getElementById(`arena-progress-bar`);
+      const pauseBtn = document.getElementById(`btn-pause-timer`);
+
+      if (badgeEl) {
+        badgeEl.textContent = session.mode === `full`
+          ? `آزمون جامع (مرحله ${toFa(q.stageId)})`
+          : `مرحله ${toFa(session.stageId)}: ${STAGES[session.stageId - 1].title}`;
+      }
+      if (diffEl) diffEl.textContent = `سطح: ${diff.label}`;
+      if (counterEl) counterEl.textContent = `پرسش ${toFa(session.currentIndex + 1)} از ${toFa(session.queue.length)}`;
+      if (scoreEl) scoreEl.textContent = `امتیاز: ${toFa(Math.round(session.stageScore))}`;
+      if (barEl) {
+        const pct = Math.round(((session.currentIndex) / session.queue.length) * 100);
+        barEl.style.width = `${pct}%`;
+      }
+      if (pauseBtn) pauseBtn.textContent = session.timerPaused ? `ادامه زمان` : `توقف زمان`;
+      updateTimerDisplay();
+    }
+
+    function startTimer() {
+      stopTimer();
+      session.timerHandle = setInterval(function() {
+        if (!session.active || session.answeredCurrent || session.timerPaused) return;
+        session.stageTimeSec += 1;
+        if (session.timerRemaining > 0) {
+          session.timerRemaining -= 1;
+          updateTimerDisplay();
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (session.timerHandle) {
+        clearInterval(session.timerHandle);
+        session.timerHandle = null;
+      }
+    }
+
+    function toggleTimerPause() {
+      if (session.answeredCurrent) return;
+      session.timerPaused = !session.timerPaused;
+      const pauseBtn = document.getElementById(`btn-pause-timer`);
+      if (pauseBtn) pauseBtn.textContent = session.timerPaused ? `ادامه زمان` : `توقف زمان`;
+    }
+
+    function updateTimerDisplay() {
+      const pill = document.getElementById(`arena-timer-pill`);
+      const text = document.getElementById(`arena-timer-text`);
+      if (!pill || !text) return;
+
+      if (session.timerRemaining <= 0) {
+        text.textContent = `پایان زمان جایزه`;
+        pill.classList.add(`is-low`);
+      } else {
+        text.textContent = `${toFa(session.timerRemaining)} ثانیه`;
+        if (session.timerRemaining <= 10) pill.classList.add(`is-low`);
+        else pill.classList.remove(`is-low`);
+      }
+    }
+
+    function renderQuestionBody(q) {
+      const body = document.getElementById(`arena-question-body`);
+      if (!body) return;
+
+      let sacredHtml = ``;
+      if (q.isSacred) {
+        sacredHtml = `
+          <div class="sacred-card">
+            <span class="sacred-source">${q.sacredSource}</span>
+            <p class="sacred-arabic">${q.arabicText}</p>
+            <p class="sacred-translation"><strong>ترجمه دقیق:</strong> ${q.translation}</p>
+          </div>
+        `;
+      }
+
+      let cluesHtml = ``;
+      if (q.type === `puzzle` && Array.isArray(q.clues)) {
+        const clueCards = q.clues.map(function(c) {
+          return `<div class="clue-item">${c}</div>`;
+        }).join(``);
+        cluesHtml = `
+          <div class="clues-list">${clueCards}</div>
+          <div>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-hint" onclick="togglePuzzleHint()">
+              نمایش راهنمای معما
+            </button>
+            <div id="puzzle-hint-box" class="clue-item hidden" style="margin-top: var(--space-sm);">${q.hint}</div>
+          </div>
+        `;
+      }
+
+      let interactionHtml = ``;
+      if (q.type === `mc` || q.type === `sacred` || q.type === `puzzle`) {
+        const letters = [`الف`, `ب`, `ج`, `د`];
+        interactionHtml = `
+          <div class="options-grid">
+            ${q.options.map(function(opt, idx) {
+              return `
+                <button type="button" class="option-btn" id="opt-btn-${idx}" onclick="submitChoiceQuestion(${idx})">
+                  <span class="option-marker">${letters[idx]}</span>
+                  <span>${opt}</span>
+                </button>
+              `;
+            }).join(``)}
+          </div>
+        `;
+      } else if (q.type === `tf`) {
+        interactionHtml = `
+          <div class="options-grid two-col">
+            <button type="button" class="option-btn" id="tf-btn-true" onclick="submitTrueFalse(true)">
+              <span class="option-marker">✓</span>
+              <span>این گزاره کاملاً درست است</span>
+            </button>
+            <button type="button" class="option-btn" id="tf-btn-false" onclick="submitTrueFalse(false)">
+              <span class="option-marker">✗</span>
+              <span>این گزاره نادرست است</span>
+            </button>
+          </div>
+        `;
+      } else if (q.type === `match`) {
+        interactionHtml = `
+          <div class="matching-grid">
+            <div class="match-col">
+              <div class="match-col-title">ستون اول: مفهوم یا شخصیت (ابتدا انتخاب کنید)</div>
+              ${q.pairs.map(function(p, idx) {
+                return `
+                  <button type="button" class="match-item" id="match-r-${p.id}" onclick="selectMatchRight('${p.id}')">
+                    <span>${toFa(idx + 1)}. ${p.right}</span>
+                    <span class="pair-badge" id="pair-badge-r-${p.id}">—</span>
+                  </button>
+                `;
+              }).join(``)}
+            </div>
+            <div class="match-col">
+              <div class="match-col-title">ستون دوم: توصیف متناظر (سپس متصل کنید)</div>
+              ${session.matchingShuffledLeft.map(function(item) {
+                return `
+                  <button type="button" class="match-item" id="match-l-${item.id}" onclick="selectMatchLeft('${item.id}')">
+                    <span>${item.text}</span>
+                    <span class="pair-badge" id="pair-badge-l-${item.id}">—</span>
+                  </button>
+                `;
+              }).join(``)}
+            </div>
+          </div>
+          <div class="hud-group">
+            <button type="button" class="btn btn-primary" id="btn-submit-match" onclick="submitMatchingQuestion()">
+              بررسی و ثبت تطبیق‌ها
+            </button>
+            <span id="match-inline-msg" class="inline-msg"></span>
+          </div>
+        `;
+      } else if (q.type === `essay`) {
+        interactionHtml = `
+          <div class="field-group">
+            <label class="field-label" for="essay-input">
+              پاسخ تحلیلی و تشریحی خود را بنویسید (حداقل ۲۰ حرف):
+            </label>
+            <textarea
+              id="essay-input"
+              class="essay-textarea"
+              placeholder="دیدگاه و تحلیل خود را بر اساس آیات، احادیث و متن درس بنویسید..."
+            ></textarea>
+            <div class="hud-group">
+              <button type="button" class="btn btn-primary" id="btn-submit-essay" onclick="submitEssayQuestion()">
+                ارزیابی هوشمند و مشاهده پاسخ تشریحی جامع
+              </button>
+              <span id="essay-inline-msg" class="inline-msg"></span>
+            </div>
+          </div>
+        `;
+      }
+
+      body.innerHTML = `
+        <div class="q-meta-bar">
+          <span class="badge-emerald">${q.typeLabel}</span>
+          <span class="badge-brass">پرسش شماره ${toFa(session.currentIndex + 1)}</span>
+        </div>
+        ${sacredHtml}
+        ${cluesHtml}
+        <p class="q-prompt">${q.prompt}</p>
+        ${interactionHtml}
+        <div id="question-feedback-slot"></div>
+      `;
+    }
+
+    function togglePuzzleHint() {
+      const box = document.getElementById(`puzzle-hint-box`);
+      const btn = document.getElementById(`btn-toggle-hint`);
+      if (!box || !btn) return;
+      session.hintVisible = !session.hintVisible;
+      if (session.hintVisible) {
+        box.classList.remove(`hidden`);
+        btn.textContent = `پنهان کردن راهنما`;
+      } else {
+        box.classList.add(`hidden`);
+        btn.textContent = `نمایش راهنمای معما`;
+      }
+    }
+
+    /* ================================================================
+       QUESTION EVALUATION & SMART FEEDBACK
+       ================================================================ */
+    function calculateEarnedPoints(isCorrect, partialRatio) {
+      const diff = DIFFICULTIES[appState.difficulty] || DIFFICULTIES.medium;
+      if (!isCorrect && !partialRatio) return 0;
+      const ratio = typeof partialRatio === `number` ? partialRatio : 1;
+      const base = 100 * ratio * diff.multiplier;
+      const timeBonus = (isCorrect && session.timerRemaining > session.timerMax / 2)
+        ? Math.round(25 * diff.multiplier)
+        : 0;
+      return Math.round(base + timeBonus);
+    }
+
+    async function recordAnswerAndShowFeedback(q, isCorrect, earnedPoints, tone, headlineText, extraHtml) {
+      session.answeredCurrent = true;
+      stopTimer();
+
+      session.stageScore += earnedPoints;
+      if (isCorrect) session.stageCorrect += 1;
+
+      session.questionResults.push({
+        questionId: q.id,
+        correct: isCorrect,
+        points: earnedPoints
+      });
+
+      const prev = appState.questionHistory[q.id];
+      appState.questionHistory[q.id] = {
+        correct: isCorrect,
+        points: prev ? Math.max(prev.points, earnedPoints) : earnedPoints,
+        type: q.typeLabel
+      };
+
+      const scoreEl = document.getElementById(`arena-live-score`);
+      if (scoreEl) scoreEl.textContent = `امتیاز: ${toFa(Math.round(session.stageScore))}`;
+
+      await persistState();
+
+      const slot = document.getElementById(`question-feedback-slot`);
+      if (!slot) return;
+
+      const isLast = session.currentIndex >= session.queue.length - 1;
+      const nextBtnText = isLast ? `مشاهده جمع‌بندی و نتایج` : `پرسش بعدی ←`;
+      const toneClass = tone === `positive` ? `is-positive` : (tone === `warning` ? `is-warning` : `is-error`);
+
+      slot.innerHTML = `
+        <div class="feedback-card ${toneClass}">
+          <div class="feedback-head">
+            <span>${headlineText}</span>
+            <span class="badge-brass">+${toFa(earnedPoints)} امتیاز</span>
+          </div>
+          ${extraHtml || ``}
+          <div class="feedback-detail">
+            <strong>پاسخ تشریحی جامع:</strong>
+            <p style="margin: var(--space-xs) 0 0;">${q.explanation || q.modelAnswer}</p>
+            ${q.keyTip ? `<p style="margin: var(--space-sm) 0 0; color: var(--tertiary); font-weight: 700;">${q.keyTip}</p>` : ``}
+          </div>
+          <div>
+            <button type="button" class="btn btn-primary" onclick="advanceQuestion()">
+              ${nextBtnText}
+            </button>
+          </div>
+        </div>
+      `;
+      refreshIcons();
+    }
+
+    function submitChoiceQuestion(chosenIdx) {
+      if (session.answeredCurrent) return;
+      const q = session.queue[session.currentIndex];
+      if (!q) return;
+
+      const isCorrect = chosenIdx === q.correctIndex;
+      q.options.forEach(function(_, idx) {
+        const btn = document.getElementById(`opt-btn-${idx}`);
+        if (!btn) return;
+        btn.disabled = true;
+        if (idx === q.correctIndex) btn.classList.add(`is-correct`);
+        else if (idx === chosenIdx && !isCorrect) btn.classList.add(`is-wrong`);
+      });
+
+      const pts = calculateEarnedPoints(isCorrect);
+      const headline = isCorrect
+        ? `آفرین! پاسخ شما کاملاً درست بود.`
+        : `پاسخ انتخابی نادرست بود؛ گزینه صحیح مشخص شد.`;
+      recordAnswerAndShowFeedback(q, isCorrect, pts, isCorrect ? `positive` : `error`, headline, ``);
+    }
+
+    function submitTrueFalse(chosenBool) {
+      if (session.answeredCurrent) return;
+      const q = session.queue[session.currentIndex];
+      if (!q) return;
+
+      const isCorrect = chosenBool === q.correctBool;
+      const trueBtn = document.getElementById(`tf-btn-true`);
+      const falseBtn = document.getElementById(`tf-btn-false`);
+      if (trueBtn) trueBtn.disabled = true;
+      if (falseBtn) falseBtn.disabled = true;
+
+      const correctBtn = q.correctBool ? trueBtn : falseBtn;
+      const chosenBtn = chosenBool ? trueBtn : falseBtn;
+      if (correctBtn) correctBtn.classList.add(`is-correct`);
+      if (!isCorrect && chosenBtn) chosenBtn.classList.add(`is-wrong`);
+
+      const pts = calculateEarnedPoints(isCorrect);
+      const headline = isCorrect
+        ? `دقیقاً درست تشخیص دادید!`
+        : `تشخیص نیاز به بازنگری داشت؛ پاسخ صحیح علامت‌گذاری شد.`;
+      recordAnswerAndShowFeedback(q, isCorrect, pts, isCorrect ? `positive` : `error`, headline, ``);
+    }
+
+    /* Matching interaction */
+    function selectMatchRight(rightId) {
+      if (session.answeredCurrent) return;
+      const q = session.queue[session.currentIndex];
+      if (!q) return;
+      session.matchingActiveRight = rightId;
+      refreshMatchingUI(q);
+    }
+
+    function selectMatchLeft(leftId) {
+      if (session.answeredCurrent) return;
+      const q = session.queue[session.currentIndex];
+      if (!q) return;
+
+      if (!session.matchingActiveRight) {
+        const msg = document.getElementById(`match-inline-msg`);
+        if (msg) {
+          msg.textContent = `ابتدا یک مورد از ستون اول (راست) را انتخاب کنید.`;
+          msg.classList.add(`is-error`);
+        }
+        return;
+      }
+
+      /* Remove previous assignment to this leftId if any */
+      Object.keys(session.matchingPairs).forEach(function(rKey) {
+        if (session.matchingPairs[rKey] === leftId) {
+          delete session.matchingPairs[rKey];
+        }
+      });
+
+      session.matchingPairs[session.matchingActiveRight] = leftId;
+      session.matchingActiveRight = null;
+      const msg = document.getElementById(`match-inline-msg`);
+      if (msg) {
+        msg.textContent = ``;
+        msg.classList.remove(`is-error`);
+      }
+      refreshMatchingUI(q);
+    }
+
+    function refreshMatchingUI(q) {
+      q.pairs.forEach(function(p, idx) {
+        const rBtn = document.getElementById(`match-r-${p.id}`);
+        const rBadge = document.getElementById(`pair-badge-r-${p.id}`);
+        if (!rBtn || !rBadge) return;
+
+        rBtn.classList.remove(`is-active`, `is-paired`);
+        if (session.matchingActiveRight === p.id) rBtn.classList.add(`is-active`);
+        if (session.matchingPairs[p.id]) {
+          rBtn.classList.add(`is-paired`);
+          rBadge.textContent = `متصل به ${toFa(idx + 1)}`;
+        } else {
+          rBadge.textContent = `—`;
+        }
+      });
+
+      session.matchingShuffledLeft.forEach(function(item) {
+        const lBtn = document.getElementById(`match-l-${item.id}`);
+        const lBadge = document.getElementById(`pair-badge-l-${item.id}`);
+        if (!lBtn || !lBadge) return;
+
+        lBtn.classList.remove(`is-paired`);
+        lBadge.textContent = `—`;
+        q.pairs.forEach(function(p, idx) {
+          if (session.matchingPairs[p.id] === item.id) {
+            lBtn.classList.add(`is-paired`);
+            lBadge.textContent = `جفت ${toFa(idx + 1)}`;
+          }
+        });
+      });
+    }
+
+    function submitMatchingQuestion() {
+      if (session.answeredCurrent) return;
+      const q = session.queue[session.currentIndex];
+      if (!q) return;
+
+      const pairedCount = Object.keys(session.matchingPairs).length;
+      const msg = document.getElementById(`match-inline-msg`);
+      if (pairedCount < q.pairs.length) {
+        if (msg) {
+          msg.textContent = `لطفاً هر ۴ مورد ستون اول را به توصیف متناظر متصل کنید (${toFa(pairedCount)} از ۴ متصل شده).`;
+          msg.classList.add(`is-error`);
+        }
+        return;
+      }
+
+      const submitBtn = document.getElementById(`btn-submit-match`);
+      if (submitBtn) submitBtn.disabled = true;
+
+      let correctPairs = 0;
+      q.pairs.forEach(function(p) {
+        const chosenLeftId = session.matchingPairs[p.id];
+        const isMatch = chosenLeftId === p.id;
+        if (isMatch) correctPairs += 1;
+
+        const rBtn = document.getElementById(`match-r-${p.id}`);
+        const lBtn = document.getElementById(`match-l-${chosenLeftId}`);
+        if (rBtn) {
+          rBtn.disabled = true;
+          rBtn.classList.remove(`is-active`, `is-paired`);
+          rBtn.classList.add(isMatch ? `is-correct` : `is-wrong`);
+        }
+        if (lBtn) {
+          lBtn.disabled = true;
+          lBtn.classList.remove(`is-paired`);
+          lBtn.classList.add(isMatch ? `is-correct` : `is-wrong`);
+        }
+      });
+
+      session.matchingShuffledLeft.forEach(function(item) {
+        const lBtn = document.getElementById(`match-l-${item.id}`);
+        if (lBtn) lBtn.disabled = true;
+      });
+
+      const allRight = correctPairs === q.pairs.length;
+      const pts = calculateEarnedPoints(allRight, correctPairs / q.pairs.length);
+      const tone = allRight ? `positive` : (correctPairs >= 2 ? `warning` : `error`);
+      const headline = allRight
+        ? `فوق‌العاده! همه ۴ جفت به درستی تطبیق داده شدند.`
+        : `${toFa(correctPairs)} مورد از ۴ مورد درست تطبیق داده شد.`;
+
+      const correctTable = `
+        <div class="feedback-detail">
+          <strong>تطبیق صحیح موارد:</strong>
+          <ul style="margin: var(--space-xs) 0 0; padding-right: var(--space-lg);">
+            ${q.pairs.map(function(p) {
+              return `<li><strong>${p.right}:</strong> ${p.left}</li>`;
+            }).join(``)}
+          </ul>
+        </div>
+      `;
+
+      recordAnswerAndShowFeedback(q, allRight, pts, tone, headline, correctTable);
+    }
+
+    /* Essay evaluation */
+    function submitEssayQuestion() {
+      if (session.answeredCurrent) return;
+      const q = session.queue[session.currentIndex];
+      const textarea = document.getElementById(`essay-input`);
+      const msg = document.getElementById(`essay-inline-msg`);
+      if (!q || !textarea) return;
+
+      const text = textarea.value.trim();
+      if (text.length < 20) {
+        if (msg) {
+          msg.textContent = `لطفاً برای تحلیل علمی، دست‌کم ۲۰ حرف بنویسید تا ارزیابی هوشمند انجام شود.`;
+          msg.classList.add(`is-error`);
+        }
+        textarea.focus();
+        return;
+      }
+
+      textarea.disabled = true;
+      const submitBtn = document.getElementById(`btn-submit-essay`);
+      if (submitBtn) submitBtn.disabled = true;
+      if (msg) {
+        msg.textContent = ``;
+        msg.classList.remove(`is-error`);
+      }
+
+      const matched = [];
+      const missed = [];
+      q.keywords.forEach(function(kw) {
+        if (text.indexOf(kw) !== -1) matched.push(kw);
+        else missed.push(kw);
+      });
+
+      const ratio = matched.length >= 3 ? 1 : (matched.length >= 1 ? 0.75 : 0.5);
+      const isStrong = matched.length >= 2;
+      const pts = calculateEarnedPoints(isStrong, ratio);
+      const tone = isStrong ? `positive` : `warning`;
+      const headline = isStrong
+        ? `تحلیل خوب! ${toFa(matched.length)} مفهوم کلیدی کتاب در پاسخ شما پوشش داده شد.`
+        : `تلاش ارزشمند! پاسخ نمونه زیر را برای تکمیل نکات کلیدی مرور کنید.`;
+
+      const kwHtml = `
+        <div class="feedback-detail">
+          <strong>تحلیل هوشمند مفاهیم کلیدی در پاسخ شما:</strong>
+          <div class="keyword-chips">
+            ${matched.map(function(k) {
+              return `<span class="badge-emerald">✓ ${k}</span>`;
+            }).join(``)}
+            ${missed.slice(0, 4).map(function(k) {
+              return `<span class="mini-tag">پیشنهاد افزودن: ${k}</span>`;
+            }).join(``)}
+          </div>
+        </div>
+      `;
+
+      recordAnswerAndShowFeedback(q, isStrong, pts, tone, headline, kwHtml);
+    }
+
+    function advanceQuestion() {
+      session.currentIndex += 1;
+      if (session.currentIndex < session.queue.length) {
+        loadCurrentQuestion();
+      } else {
+        finishArenaSession();
+      }
+    }
+
+    /* ================================================================
+       STAGE COMPLETION & BADGE EVALUATION
+       ================================================================ */
+    function evaluateBadges() {
+      const earned = new Set(appState.earnedBadges);
+
+      const s1 = appState.completedStages[1];
+      if (s1 && (s1.correct / s1.total) >= 0.6) earned.add(`historian`);
+
+      const s2 = appState.completedStages[2];
+      if (s2 && (s2.correct / s2.total) >= 0.6) earned.add(`seeker`);
+
+      const s3 = appState.completedStages[3];
+      if (s3 && (s3.correct / s3.total) >= 0.6) earned.add(`equality`);
+
+      /* Check sacred questions in stage 3 or 4 */
+      const sacredIds = QUESTIONS.filter(function(q) {
+        return q.isSacred && (q.stageId === 3 || q.stageId === 4);
+      }).map(function(q) { return q.id; });
+      const allSacredRight = sacredIds.length > 0 && sacredIds.every(function(id) {
+        return appState.questionHistory[id] && appState.questionHistory[id].correct;
+      });
+      if (allSacredRight) earned.add(`quran_master`);
+
+      /* Hard difficulty high accuracy */
+      Object.keys(appState.completedStages).forEach(function(sid) {
+        const st = appState.completedStages[sid];
+        if (st && st.difficulty === `hard` && (st.correct / st.total) >= 0.8) {
+          earned.add(`challenger`);
+        }
+      });
+
+      /* All 4 stages completed */
+      const allFour = [1, 2, 3, 4].every(function(id) {
+        return Boolean(appState.completedStages[id]);
+      });
+      if (allFour) earned.add(`architect`);
+
+      const newlyEarned = [];
+      earned.forEach(function(id) {
+        if (appState.earnedBadges.indexOf(id) === -1) {
+          newlyEarned.push(id);
+        }
+      });
+      appState.earnedBadges = Array.from(earned);
+      return newlyEarned;
+    }
+
+    async function finishArenaSession() {
+      stopTimer();
+      session.active = false;
+
+      if (session.mode === `stage`) {
+        appState.completedStages[session.stageId] = {
+          score: Math.round(session.stageScore),
+          correct: session.stageCorrect,
+          total: session.queue.length,
+          timeSec: session.stageTimeSec,
+          difficulty: appState.difficulty
+        };
+      } else {
+        /* Full challenge: populate all 4 stage summaries proportionally */
+        STAGES.forEach(function(st) {
+          const stQs = QUESTIONS.filter(function(q) { return q.stageId === st.id; });
+          let stScore = 0;
+          let stCorrect = 0;
+          stQs.forEach(function(q) {
+            const res = session.questionResults.find(function(r) { return r.questionId === q.id; });
+            if (res) {
+              stScore += res.points;
+              if (res.correct) stCorrect += 1;
+            }
+          });
+          appState.completedStages[st.id] = {
+            score: Math.round(stScore),
+            correct: stCorrect,
+            total: stQs.length,
+            timeSec: Math.max(1, Math.round(session.stageTimeSec / 4)),
+            difficulty: appState.difficulty
+          };
+        });
+      }
+
+      const newlyEarned = evaluateBadges();
+      await persistState();
+
+      const body = document.getElementById(`arena-question-body`);
+      const barEl = document.getElementById(`arena-progress-bar`);
+      if (barEl) barEl.style.width = `100%`;
+
+      if (!body) return;
+      const accuracy = Math.round((session.stageCorrect / session.queue.length) * 100);
+      const badgeNotice = newlyEarned.length > 0
+        ? `<div class="feedback-card is-positive">
+             <strong>نشان افتخار جدید دریافت شد!</strong>
+             <div>${newlyEarned.map(function(bid) {
+               const b = BADGES.find(function(x) { return x.id === bid; });
+               return b ? `<span class="badge-emerald">${b.title}</span>` : ``;
+             }).join(` `)}</div>
+           </div>`
+        : ``;
+
+      body.innerHTML = `
+        <div class="report-certificate" style="text-align: center;">
+          <span class="badge-emerald" style="margin: 0 auto;">پایان موفقیت‌آمیز چالش</span>
+          <h2 class="section-title">
+            ${session.mode === `full` ? `آزمون جامع درس یازدهم: عصر شکوفایی` : `مرحله ${toFa(session.stageId)}: ${STAGES[session.stageId - 1].title}`}
+          </h2>
+          <div class="kpi-grid">
+            <div class="arch-card is-featured">
+              <div class="kpi-label">امتیاز کسب‌شده</div>
+              <div class="kpi-value">${toFa(Math.round(session.stageScore))}</div>
+            </div>
+            <div class="arch-card">
+              <div class="kpi-label">پاسخ‌های درست</div>
+              <div class="kpi-value">${toFa(session.stageCorrect)} از ${toFa(session.queue.length)}</div>
+            </div>
+            <div class="arch-card">
+              <div class="kpi-label">دقت علمی</div>
+              <div class="kpi-value">${toFa(accuracy)}٪</div>
+            </div>
+            <div class="arch-card">
+              <div class="kpi-label">زمان سپری‌شده</div>
+              <div class="kpi-value">${toFa(session.stageTimeSec)} ثانیه</div>
+            </div>
+          </div>
+          ${badgeNotice}
+          <div class="hud-group" style="justify-content: center;">
+            <button type="button" class="btn btn-primary" onclick="switchView('dashboard')">
+              بازگشت به داشبورد مراحل
+            </button>
+            <button type="button" class="btn btn-emerald" onclick="recordCurrentToLeaderboard(); switchView('badges');">
+              ثبت در جدول رتبه‌بندی
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="switchView('report')">
+              مشاهده کارنامه نهایی
+            </button>
+          </div>
+        </div>
+      `;
+      renderDashboard();
+      refreshIcons();
+    }
+
+    /* ================================================================
+       STUDY GUIDE
+       ================================================================ */
+    function selectStudyTab(tabNum) {
+      [1, 2, 3, 4].forEach(function(n) {
+        const btn = document.getElementById(`st-tab-${n}`);
+        if (!btn) return;
+        if (n === tabNum) {
+          btn.classList.remove(`btn-secondary`);
+          btn.classList.add(`btn-primary`);
+        } else {
+          btn.classList.remove(`btn-primary`);
+          btn.classList.add(`btn-secondary`);
+        }
+      });
+      renderStudyGuide(tabNum);
+    }
+
+    function renderStudyGuide(tabNum) {
+      const container = document.getElementById(`study-content`);
+      if (!container) return;
+      const items = STUDY_SECTIONS[tabNum] || [];
+      container.innerHTML = `
+        <div class="study-card-grid">
+          ${items.map(function(card) {
+            return `
+              <article class="study-item">
+                <h3>${card.title}</h3>
+                <ul>
+                  ${card.points.map(function(pt) {
+                    return `<li>${pt}</li>`;
+                  }).join(``)}
+                </ul>
+              </article>
+            `;
+          }).join(``)}
+        </div>
+      `;
+    }
+
+    /* ================================================================
+       BADGES & PERSISTED LEADERBOARD
+       ================================================================ */
+    function renderBadgesAndLeaderboard() {
+      const badgesGrid = document.getElementById(`badges-grid`);
+      if (badgesGrid) {
+        badgesGrid.innerHTML = BADGES.map(function(b) {
+          const isEarned = appState.earnedBadges.indexOf(b.id) !== -1;
+          return `
+            <article class="badge-card ${isEarned ? `is-earned` : ``}">
+              <div class="badge-icon-circle">
+                <i data-lucide="${b.icon}" aria-hidden="true"></i>
+              </div>
+              <strong>${b.title}</strong>
+              <span style="font-size: var(--label-size); color: var(--on-surface-variant);">${b.desc}</span>
+              <span class="${isEarned ? `badge-emerald` : `mini-tag`}">
+                ${isEarned ? `دریافت شده ✓` : `در انتظار فتح`}
+              </span>
+            </article>
+          `;
+        }).join(``);
+      }
+
+      const lbWrap = document.getElementById(`leaderboard-wrap`);
+      if (!lbWrap) return;
+
+      if (appState.leaderboard.length === 0) {
+        lbWrap.innerHTML = `
+          <div class="empty-state">
+            <i data-lucide="trophy" aria-hidden="true"></i>
+            <p style="margin: 0;">هنوز رکوردی در جدول رتبه‌بندی ثبت نشده است. پس از تکمیل حداقل یک مرحله، دکمه «ثبت نتیجه فعلی در جدول» را بزنید تا نام و امتیاز شما ثبت شود.</p>
+            <button type="button" class="btn btn-primary btn-sm" onclick="switchView('dashboard')">
+              رفتن به مراحل بازی
+            </button>
+          </div>
+        `;
+        refreshIcons();
+        return;
+      }
+
+      const sorted = appState.leaderboard.slice().sort(function(a, b) {
+        if (b.score !== a.score) return b.score - a.score;
+        return b.accuracy - a.accuracy;
+      });
+
+      lbWrap.innerHTML = `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>رتبه</th>
+                <th>نام و نام خانوادگی</th>
+                <th>سطح</th>
+                <th>امتیاز کل</th>
+                <th>دقت</th>
+                <th>نشان‌ها</th>
+                <th>زمان</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${sorted.map(function(row, idx) {
+                return `
+                  <tr>
+                    <td><strong>${toFa(idx + 1)}</strong></td>
+                    <td><strong>${row.name}</strong></td>
+                    <td><span class="mini-tag">${row.difficultyLabel}</span></td>
+                    <td><strong>${toFa(row.score)}</strong></td>
+                    <td>${toFa(row.accuracy)}٪</td>
+                    <td>${toFa(row.badgesCount)} از ${toFa(BADGES.length)}</td>
+                    <td>${toFa(row.totalTimeSec)} ثانیه</td>
+                  </tr>
+                `;
+              }).join(``)}
+            </tbody>
+          </table>
+        </div>
+      `;
+      refreshIcons();
+    }
+
+    async function recordCurrentToLeaderboard() {
+      const msgEl = document.getElementById(`leaderboard-msg`);
+      const stats = computeOverallStats();
+      const name = appState.studentName && appState.studentName.length >= 2
+        ? appState.studentName
+        : (document.getElementById(`student-name-input`) ? document.getElementById(`student-name-input`).value.trim() : ``);
+
+      if (!name || name.length < 2) {
+        if (msgEl) {
+          msgEl.textContent = `ابتدا نام و نام خانوادگی دانش‌آموز را در کادر بالای صفحه وارد کنید.`;
+          msgEl.classList.add(`is-error`);
+        }
+        return;
+      }
+
+      if (stats.answeredCount === 0) {
+        if (msgEl) {
+          msgEl.textContent = `برای ثبت در جدول رتبه‌بندی، ابتدا حداقل به یک مرحله پاسخ دهید.`;
+          msgEl.classList.add(`is-error`);
+        }
+        return;
+      }
+
+      appState.studentName = name;
+      const diff = DIFFICULTIES[appState.difficulty] || DIFFICULTIES.medium;
+      const existingIdx = appState.leaderboard.findIndex(function(r) {
+        return r.name === name;
+      });
+
+      const entry = {
+        name: name,
+        score: stats.totalScore,
+        accuracy: stats.accuracy,
+        difficultyLabel: diff.label,
+        badgesCount: stats.badgesCount,
+        totalTimeSec: stats.totalTime
+      };
+
+      if (existingIdx !== -1) {
+        appState.leaderboard[existingIdx] = entry;
+      } else {
+        appState.leaderboard.push(entry);
+      }
+
+      await persistState();
+      if (msgEl) {
+        msgEl.classList.remove(`is-error`);
+        msgEl.textContent = `امتیاز «${name}» با موفقیت در جدول رتبه‌بندی به‌روزرسانی شد.`;
+      }
+      renderBadgesAndLeaderboard();
+    }
+
+    async function clearLeaderboard(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `تأیید حذف جدول؟`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `پاک کردن جدول`;
+      appState.leaderboard = [];
+      await persistState();
+      renderBadgesAndLeaderboard();
+    }
+
+    /* ================================================================
+       FINAL REPORT CARD & EXPORT
+       ================================================================ */
+    function renderReportCard() {
+      const container = document.getElementById(`report-container`);
+      if (!container) return;
+
+      const stats = computeOverallStats();
+      const displayName = appState.studentName ? appState.studentName : `ثبت‌نشده (لطفاً نام خود را در بالا وارد کنید)`;
+      const diff = DIFFICULTIES[appState.difficulty] || DIFFICULTIES.medium;
+
+      let evaluationTier = `در حال آغاز مسیر`;
+      if (stats.answeredCount > 0) {
+        if (stats.accuracy >= 85 && stats.completedStageCount === 4) evaluationTier = `عالی — مسلط بر تمام ابعاد عصر شکوفایی`;
+        else if (stats.accuracy >= 70) evaluationTier = `بسیار خوب — درک عمیق مفاهیم و آیات`;
+        else if (stats.accuracy >= 50) evaluationTier = `خوب — نیازمند مرور راهنمای آموزشی`;
+        else evaluationTier = `نیازمند مطالعه بیشتر راهنمای درس`;
+      }
+
+      const stageBarsHtml = STAGES.map(function(st) {
+        const done = appState.completedStages[st.id];
+        const pct = done ? Math.round((done.correct / done.total) * 100) : 0;
+        const statusStr = done
+          ? `${toFa(done.correct)} از ${toFa(done.total)} درست (${toFa(pct)}٪) • امتیاز: ${toFa(done.score)}`
+          : `هنوز انجام نشده`;
+
+        return `
+          <div class="bar-row">
+            <div class="bar-label-row">
+              <span>مرحله ${toFa(st.id)}: ${st.title}</span>
+              <span>${statusStr}</span>
+            </div>
+            <div class="bar-bg">
+              <div class="bar-fg" style="width: ${pct}%;"></div>
+            </div>
+          </div>
+        `;
+      }).join(``);
+
+      container.innerHTML = `
+        <article class="report-certificate">
+          <div style="text-align: center;">
+            <p class="bismillah-text" style="font-size: 1.5rem; margin-bottom: 0;">بسم الله الرحمن الرحیم</p>
+            <h3 class="section-title" style="margin-top: var(--space-xs);">کارنامه رسمی پیشرفت تحصیلی</h3>
+            <p class="section-desc">درس یازدهم: عصر شکوفایی • دین و زندگی (۳) پایه دوازدهم انسانی</p>
+          </div>
+
+          <div class="ornament-rule" aria-hidden="true">◆</div>
+
+          <div class="study-card-grid">
+            <div class="study-item">
+              <div class="kpi-label">نام و نام خانوادگی دانش‌آموز</div>
+              <strong style="font-size: var(--subhead-size);">${displayName}</strong>
+            </div>
+            <div class="study-item">
+              <div class="kpi-label">رتبه و سطح عملکرد</div>
+              <strong style="font-size: var(--subhead-size); color: var(--primary);">${evaluationTier}</strong>
+            </div>
+            <div class="study-item">
+              <div class="kpi-label">امتیاز کل و دقت</div>
+              <strong style="font-size: var(--subhead-size); color: var(--tertiary);">${toFa(stats.totalScore)} امتیاز • دقت ${toFa(stats.accuracy)}٪</strong>
+            </div>
+          </div>
+
+          <div>
+            <h4 style="margin: 0 0 var(--space-md);">عملکرد تفکیکی در چهار محور درس</h4>
+            <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+              ${stageBarsHtml}
+            </div>
+          </div>
+
+          <div class="feedback-detail" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <span><strong>سطح انتخابی فعلی:</strong> ${diff.label}</span>
+            <span><strong>نشان‌های دریافت‌شده:</strong> ${toFa(stats.badgesCount)} از ${toFa(BADGES.length)}</span>
+            <span><strong>تهیه‌کننده برنامه آموزشی:</strong> لیلا بیگی خردمند</span>
+          </div>
+        </article>
+      `;
+    }
+
+    function downloadReportFile() {
+      const stats = computeOverallStats();
+      const name = appState.studentName || `دانش‌آموز`;
+      const lines = [
+        `بسم الله الرحمن الرحیم`,
+        `کارنامه پیشرفت بازی آموزشی — درس یازدهم: عصر شکوفایی (دین و زندگی دوازدهم انسانی)`,
+        `تهیه‌کننده: لیلا بیگی خردمند`,
+        `نام و نام خانوادگی دانش‌آموز: ${name}`,
+        `امتیاز کل: ${stats.totalScore}`,
+        `دقت کل: ${stats.accuracy}%`,
+        `مراحل تکمیل‌شده: ${stats.completedStageCount} از 4`,
+        `نشان‌های دریافتی: ${stats.badgesCount} از ${BADGES.length}`,
+        ``,
+        `جزئیات مراحل:`
+      ];
+
+      STAGES.forEach(function(st) {
+        const d = appState.completedStages[st.id];
+        if (d) {
+          lines.push(`- مرحله ${st.id} (${st.title}): امتیاز ${d.score} | ${d.correct} از ${d.total} درست | زمان ${d.timeSec} ثانیه`);
+        } else {
+          lines.push(`- مرحله ${st.id} (${st.title}): تکمیل نشده`);
+        }
+      });
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `karnameh-asr-shekufayi.txt`
+        });
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
